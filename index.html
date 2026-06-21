@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>沖縄旅行2026</title>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="沖縄旅行2026">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0284c7">
+
+    <!-- アイコン・設定 -->
+    <link rel="apple-touch-icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="%23ff758c"/><stop offset="100%" stop-color="%23ff7eb3"/></linearGradient></defs><rect width="512" height="512" rx="110" fill="url(%23bg)"/><text x="256" y="280" font-size="300" text-anchor="middle" dominant-baseline="central">🌺</text></svg>'>
+    <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="%23ff758c"/><stop offset="100%" stop-color="%23ff7eb3"/></linearGradient></defs><rect width="512" height="512" rx="110" fill="url(%23bg)"/><text x="256" y="280" font-size="300" text-anchor="middle" dominant-baseline="central">🌺</text></svg>'>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Cropper.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Murecho:wght@400;500;700;800&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 漢字の太さのバラつきを防ぐため、システム標準フォントに変更 */
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "ヒラギノ角ゴ ProN W3", Arial, "メイリオ", Meiryo, sans-serif;
+            background: linear-gradient(135deg, #f4fbf7 0%, #eef6fc 100%); 
+            background-attachment: fixed; 
+            user-select: none; 
+            padding-top: env(safe-area-inset-top); 
+            padding-bottom: env(safe-area-inset-bottom); 
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .memo-content { max-height: 0; overflow: hidden; transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .memo-content.open { max-height: 3500px; } 
+        @keyframes toastIn { from { transform: translate(-50%, -100%); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+        .toast-active { animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .cropper-view-box, .cropper-face { border-radius: 0; }
+
+        /* 文字拡大モード時のCSS上書き (バランス良く少し大きく調整) */
+        body.large-text .text-\[8px\] { font-size: 10px !important; }
+        body.large-text .text-\[9px\] { font-size: 11px !important; }
+        body.large-text .text-\[10px\] { font-size: 12.5px !important; }
+        body.large-text .text-\[11px\] { font-size: 13.5px !important; }
+        body.large-text .text-xs { font-size: 0.95rem !important; }
+        body.large-text .text-sm { font-size: 1.05rem !important; }
+        body.large-text .text-base { font-size: 1.2rem !important; }
+        body.large-text .text-lg { font-size: 1.35rem !important; }
+    </style>
+
+    <script>
+        function safeSetItem(key, value) { try { localStorage.setItem(key, value); return true; } catch (e) { console.warn("LocalStorage set error bypassed."); return false; } }
+        function safeGetItem(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+        function safeRemoveItem(key) { try { localStorage.removeItem(key); } catch (e) { console.warn("LocalStorage remove error bypassed."); } }
+
+        window.isFirstScrollDone = false;
+        window.headerSlidesArray = ["https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=1000&auto=format&fit=crop&q=80"];
+        window.currentHeaderSlideIndex = 0;
+        window.headerIntervalTimer = null;
+        window.activeImgIndex = 1;
+        window.toastTimer = null;
+        window.previewObjectUrls = []; 
+
+        window.escapeHTML = function(str) {
+            if (!str) return '';
+            return str.replace(/&/g, "&amp;")
+                      .replace(/</g, "&lt;")
+                      .replace(/>/g, "&gt;")
+                      .replace(/"/g, "&quot;")
+                      .replace(/'/g, "&#39;");
+        };
+
+        window.showRealtimeNotification = function(msg) {
+            const toast = document.getElementById('app-toast');
+            const toastMsg = document.getElementById('toast-message');
+            if (toast && toastMsg) {
+                toastMsg.textContent = msg;
+                toast.classList.remove('hidden');
+                toast.classList.add('toast-active');
+                if (window.toastTimer) clearTimeout(window.toastTimer);
+                window.toastTimer = setTimeout(() => { window.closeToast(); }, 5000);
+            }
+        };
+
+        window.closeToast = function() {
+            const toast = document.getElementById('app-toast');
+            if (toast) { toast.classList.remove('toast-active'); toast.classList.add('hidden'); }
+        };
+
+        window.playNotificationSound = function() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc1 = audioCtx.createOscillator(); const gain1 = audioCtx.createGain();
+                osc1.type = 'sine'; osc1.frequency.setValueAtTime(659.25, audioCtx.currentTime);
+                gain1.gain.setValueAtTime(0.08, audioCtx.currentTime); gain1.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                osc1.connect(gain1); gain1.connect(audioCtx.destination); osc1.start(); osc1.stop(audioCtx.currentTime + 0.15);
+            } catch (e) { console.log("Audio bypassed."); }
+        };
+
+        window.checkPrivateMode = function() {
+            try { localStorage.setItem('__p_test__', '1'); localStorage.removeItem('__p_test__'); return false; } 
+            catch (e) { return true; }
+        };
+
+        window.startHeaderSlideshow = function() {
+            if (window.headerIntervalTimer) { clearInterval(window.headerIntervalTimer); window.headerIntervalTimer = null; }
+            const img1 = document.getElementById('app-cover-image-1');
+            const img2 = document.getElementById('app-cover-image-2');
+            if (!img1 || !img2) return;
+            const fallbackImg = "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=1000&auto=format&fit=crop&q=80";
+
+            if (window.headerSlidesArray && window.headerSlidesArray.length > 0) {
+                if(window.currentHeaderSlideIndex >= window.headerSlidesArray.length) { window.currentHeaderSlideIndex = 0; }
+                if (window.activeImgIndex === 1) { img1.src = window.headerSlidesArray[window.currentHeaderSlideIndex]; } 
+                else { img2.src = window.headerSlidesArray[window.currentHeaderSlideIndex]; }
+            } else {
+                img1.src = fallbackImg; img1.style.opacity = '1'; img2.style.opacity = '0'; window.activeImgIndex = 1;
+            }
+
+            if (window.headerSlidesArray && window.headerSlidesArray.length > 1) {
+                window.headerIntervalTimer = setInterval(() => {
+                    const nextIndex = (window.currentHeaderSlideIndex + 1) % window.headerSlidesArray.length;
+                    const nextSrc = window.headerSlidesArray[nextIndex];
+                    if (window.activeImgIndex === 1) {
+                        img2.src = nextSrc;
+                        setTimeout(() => { img2.style.opacity = '1'; img1.style.opacity = '0'; }, 50);
+                        window.activeImgIndex = 2;
+                    } else {
+                        img1.src = nextSrc;
+                        setTimeout(() => { img1.style.opacity = '1'; img2.style.opacity = '0'; }, 50);
+                        window.activeImgIndex = 1;
+                    }
+                    window.currentHeaderSlideIndex = nextIndex;
+                }, 4500);
+            } else {
+                img1.style.opacity = '1'; img2.style.opacity = '0'; window.activeImgIndex = 1;
+            }
+        };
+
+        window.toggleTextSize = function() {
+            const body = document.body;
+            const btnLabel = document.getElementById('text-size-label');
+            const btnIcon = document.querySelector('#toggle-text-size-btn i');
+            
+            if (body.classList.contains('large-text')) {
+                body.classList.remove('large-text');
+                if(btnLabel) btnLabel.textContent = "文字のサイズを変更";
+                if(btnIcon) btnIcon.className = "fa-solid fa-font text-sky-500";
+                safeSetItem('shiori_text_size', 'normal');
+            } else {
+                body.classList.add('large-text');
+                if(btnLabel) btnLabel.textContent = "文字サイズを戻す";
+                if(btnIcon) btnIcon.className = "fa-solid fa-font text-rose-400";
+                safeSetItem('shiori_text_size', 'large');
+            }
+        };
+    </script>
+</head>
+<body class="min-h-screen flex justify-center items-start py-0 sm:py-6">
+
+    <!-- トースト通知 -->
+    <div id="app-toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-sm bg-slate-900/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-2xl z-[100] flex items-center gap-3 border border-white/10">
+        <div class="bg-teal-500 text-white rounded-full p-2 w-8 h-8 flex items-center justify-center shrink-0"><i class="fa-solid fa-bell text-sm animate-bounce"></i></div>
+        <div class="flex-grow"><span class="text-[10px] text-teal-300 font-extrabold tracking-wider uppercase block">新着のお知らせ</span><p id="toast-message" class="text-xs font-bold leading-tight"></p></div>
+        <button onclick="window.closeToast()" class="text-slate-400 hover:text-white text-xs p-1"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- カスタムアラート・コンファームモーダル -->
+    <div id="custom-alert-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4">
+        <div class="w-full max-w-xs bg-white rounded-3xl p-6 space-y-4 shadow-2xl text-center animate-slideUp">
+            <div class="bg-amber-100 text-amber-500 rounded-full w-12 h-12 flex items-center justify-center mx-auto text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <p id="custom-alert-message" class="text-sm font-bold text-slate-800 leading-relaxed whitespace-pre-wrap"></p>
+            <button onclick="document.getElementById('custom-alert-modal').classList.add('hidden')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl text-xs transition">閉じる</button>
+        </div>
+    </div>
+    <div id="custom-confirm-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4">
+        <div class="w-full max-w-xs bg-white rounded-3xl p-6 space-y-4 shadow-2xl text-center animate-slideUp">
+            <div class="bg-sky-100 text-sky-500 rounded-full w-12 h-12 flex items-center justify-center mx-auto text-xl"><i class="fa-solid fa-circle-question"></i></div>
+            <p id="custom-confirm-message" class="text-sm font-bold text-slate-800 leading-relaxed whitespace-pre-wrap"></p>
+            <div class="flex gap-2 pt-2">
+                <button onclick="window.customConfirmCancel()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-3 rounded-xl text-xs transition">キャンセル</button>
+                <button id="custom-confirm-ok-btn" class="flex-1 bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 rounded-xl text-xs transition">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- アプリ枠 -->
+    <div class="w-full max-w-md bg-slate-50 min-h-screen sm:min-h-[850px] sm:rounded-3xl shadow-2xl flex flex-col relative overflow-hidden pb-20 mx-auto">
+        
+        <!-- 通信中オーバーレイ -->
+        <div id="upload-loading-overlay" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[9999] flex flex-col items-center justify-center text-white">
+            <div class="bg-white/10 p-6 rounded-3xl flex flex-col items-center gap-4 border border-white/10 shadow-2xl">
+                <i class="fa-solid fa-cloud-arrow-up text-5xl text-teal-400 animate-bounce"></i>
+                <div class="text-center"><h4 class="font-bold text-sm">通信処理中</h4><p class="text-[10px] text-slate-300 mt-1">クラウドに保存しています...</p></div>
+                <i class="fa-solid fa-spinner animate-spin text-teal-400 text-2xl mt-1"></i>
+            </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-sky-900 overflow-hidden shrink-0 shadow-md select-none">
+            <img id="app-cover-image-1" src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=1000&auto=format&fit=crop&q=80" class="absolute inset-0 w-full h-full object-cover brightness-[0.88] contrast-[1.02]" style="opacity: 1; transition: opacity 1.2s ease-in-out;">
+            <img id="app-cover-image-2" src="" class="absolute inset-0 w-full h-full object-cover brightness-[0.88] contrast-[1.02]" style="opacity: 0; transition: opacity 1.2s ease-in-out;">
+            
+            <button id="change-cover-btn" onclick="window.openCoverManager()" class="hidden absolute top-4 left-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[10px] font-black px-3 py-1.5 rounded-xl border border-white/20 shadow-md flex items-center gap-1.5 z-30 transition transform active:scale-95">
+                <i class="fa-solid fa-images text-rose-400"></i> 写真管理
+            </button>
+            
+            <div class="absolute top-4 right-4 flex flex-col items-end gap-1.5 z-[50]">
+                <button onclick="window.openProfileEdit()" class="text-[10px] bg-teal-600/80 hover:bg-teal-700 backdrop-blur-sm text-white px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 shadow-sm border border-white/10 transition active:scale-95">
+                    <span id="header-user-display">設定中</span>
+                </button>
+            </div>
+            
+            <button id="home-guide-btn" onclick="window.openHomeGuideModal()" class="absolute bottom-4 right-4 text-[9px] bg-sky-500/90 hover:bg-sky-600 text-white px-2.5 py-1 rounded-md font-bold border border-white/10 shadow-sm flex items-center gap-1 transition z-30">
+                <i class="fa-solid fa-mobile-screen-button text-[10px]"></i> 保存手順はこちらをタップ
+            </button>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/10 to-transparent flex items-end p-5 z-20">
+                <div class="relative z-30 text-white w-full">
+                    <span class="bg-rose-500 text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1.5 inline-block shadow-sm">OKINAWA VACATION 2026</span>
+                    <h1 class="text-2xl font-black tracking-tight flex items-center gap-1.5 drop-shadow-md">沖縄旅行2026 <i class="fa-solid fa-umbrella-beach text-rose-400 text-xl animate-bounce"></i></h1>
+                    <p class="text-[11px] text-slate-200 mt-0.5 flex items-center gap-1.5 font-bold drop-shadow-sm"><i class="fa-regular fa-calendar text-teal-400"></i> 2026.06.26(金) - 06.28(日)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white border-b border-slate-100 flex justify-between items-center px-3 py-2 shrink-0 z-30 relative">
+            <div id="auth-status" class="text-[10px] bg-slate-50 text-slate-500 px-2.5 py-1.5 rounded-lg font-bold border border-slate-200 shadow-sm flex items-center gap-1">
+                <i class="fa-solid fa-spinner animate-spin"></i> 接続中
+            </div>
+
+            <button id="toggle-text-size-btn" onclick="window.toggleTextSize()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm flex items-center gap-1.5 transition transform active:scale-95">
+                <i class="fa-solid fa-font text-sky-500"></i> <span id="text-size-label">文字のサイズを変更</span>
+            </button>
+        </div>
+
+        <div id="day-selector-bar" class="bg-white border-b border-slate-100 flex p-2 gap-1.5 shrink-0 z-30">
+            <button onclick="window.slideToDay(1)" id="btn-day1" class="day-btn flex-1 py-2 rounded-xl text-xs font-bold transition-all text-center bg-teal-500 text-white shadow-sm">6/26 (金)<br><span class="text-[10px] opacity-80">1日目</span></button>
+            <button onclick="window.slideToDay(2)" id="btn-day2" class="day-btn flex-1 py-2 rounded-xl text-xs font-bold transition-all text-center bg-white text-slate-500 hover:bg-slate-50">6/27 (土)<br><span class="text-[10px] opacity-80">2日目</span></button>
+            <button onclick="window.slideToDay(3)" id="btn-day3" class="day-btn flex-1 py-2 rounded-xl text-xs font-bold transition-all text-center bg-white text-slate-500 hover:bg-slate-50">6/28 (日)<br><span class="text-[10px] opacity-80">3日目</span></button>
+        </div>
+
+        <!-- スクロールエリア -->
+        <div class="flex-grow overflow-hidden relative">
+            
+            <div id="tab-shiori" class="tab-content active h-full overflow-hidden">
+                <div id="shiori-carousel" class="flex h-full transition-transform duration-300 ease-out" style="transform: translateX(0%);" ontouchstart="window.handleTouchStart(event)" ontouchmove="window.handleTouchMove(event)" ontouchend="window.handleTouchEnd(event)">
+                    
+                    <!-- 1日目 -->
+                    <div id="shiori-scroll-container-1" class="w-full shrink-0 h-full overflow-y-auto p-4 space-y-4">
+                        <div id="offline-trip-banner" class="bg-amber-50 border border-amber-200 text-amber-800 p-3 rounded-xl text-xs flex items-start gap-2.5 leading-relaxed">
+                            <i class="fa-solid fa-circle-info mt-0.5 text-amber-500"></i>
+                            <div>
+                                <strong>現在は旅行期間前です</strong><br>
+                                旅行当日の期間（2026/6/26〜6/28）になると、自動的に「今ココ！」機能がアクティブになります。
+                            </div>
+                        </div>
+
+                        <div id="timeline-day1" class="space-y-4 pb-32 pt-2">
+                            <!-- 07:00 伊丹空港 -->
+                            <div id="card-day1-assembly" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="1" data-start="06:45" data-end="08:15">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">07:00</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day1-1')">
+                                    <div class="flex justify-between items-start">
+                                        <div class="flex-grow">
+                                            <span class="bg-rose-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full mr-1">7:00 必着！</span>
+                                            <h3 class="font-bold text-slate-800 text-sm mt-1">伊丹空港 集合</h3>
+                                            <p class="text-xs text-slate-500 mt-1">朝食：ル・パン伊丹空港店</p>
+                                        </div>
+                                    </div>
+                                    <div id="day1-1" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 relative">
+                                            <button id="photo-change-btn-day1-1" onclick="window.openMediaSelector('day1-1', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day1-1" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="ル・パン">
+                                            <p class="font-bold text-teal-700">いよいよ旅行スタート！長崎旅行の際にも訪れた、あの美味しいパン屋さんで朝ごはんです🥐</p>
+                                            <p class="text-rose-600 font-bold bg-rose-50 p-2 rounded-lg border border-rose-100">※先に到着した方から、大人9人・子供2人分の席の確保をお願いします！</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-sky-600 text-[11px]"><i class="fa-solid fa-plane text-sky-500"></i><span class="font-bold text-sky-700">ANA761便 (08:15発 ➔ 10:25着)</span></div>
+                            
+                            <!-- 10:25 那覇空港 -->
+                            <div id="card-day1-naha" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="1" data-start="10:25" data-end="10:50">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">10:25</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day1-naha')">
+                                    <div class="flex justify-between items-start">
+                                        <div class="flex-grow">
+                                            <h3 class="font-bold text-slate-800 text-sm">那覇空港 到着</h3>
+                                            <p class="text-xs text-slate-500 mt-1">レンタカー手続きへ 🚗</p>
+                                        </div>
+                                    </div>
+                                    <div id="day1-naha" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 relative">
+                                            <button id="photo-change-btn-day1-naha" onclick="window.openMediaSelector('day1-naha', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day1-naha" src="https://images.unsplash.com/photo-1590528406622-48bf1db8f830?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="那覇空港">
+                                            <p class="font-bold text-sky-700">ついに沖縄上陸！めんそーれ！🌺まずはレンタカーを借りて青い海へ出発！</p>
+                                            <div class="bg-gradient-to-r from-teal-50 to-sky-50 rounded-xl p-3 border border-teal-100 mt-2">
+                                                <h4 class="font-black text-teal-800 mb-1">🚗 バジェット・レンタカー那覇空港店</h4>
+                                                <p class="pl-2 text-slate-600 mb-1">配車：フィット2台 / ノア1台 (ジュニアシート2台)</p>
+                                                <p class="bg-white p-2 rounded-lg font-bold text-teal-900 border border-teal-100">
+                                                    【空港合流】到着後すぐ、外の「送迎車待機場 10番」で送迎バスを待つ！
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-slate-500 text-[11px]"><i class="fa-solid fa-car text-slate-400"></i><span>車移動 約25分 (10:50出発)</span></div>
+
+                            <!-- 11:10 ドンキ -->
+                            <div id="card-day1-donki" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="1" data-start="11:10" data-end="11:30">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">11:10</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day1-donki')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <h3 class="font-bold text-slate-800 text-sm">ドン・キホーテ 那覇壺川店</h3>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">オリオンTシャツをみんなで購入 👕 (駐車場あり)</p>
+                                        </div>
+                                        <a href="https://www.google.com/maps/dir/?api=1&destination=ドン・キホーテ+那覇壺川店&travelmode=driving" target="_blank" class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> マップ</a>
+                                    </div>
+                                    <div id="day1-donki" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 relative">
+                                            <button id="photo-change-btn-day1-donki" onclick="window.openMediaSelector('day1-donki', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day1-donki" src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="ドンキホーテ">
+                                            <p class="font-bold text-teal-700">みんなでお揃いのオリオンTシャツを着て、テンションMAXで旅をスタートしましょう！👕✨</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-slate-500 text-[11px]"><i class="fa-solid fa-car text-slate-400"></i><span>車移動 約20分</span></div>
+
+                            <!-- 11:40 ジャッキーステーキ -->
+                            <div id="card-day1-jackie" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="1" data-start="11:40" data-end="12:40">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">11:40 ~ 12:40</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day1-2')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <h3 class="font-bold text-slate-800 text-sm">ジャッキーステーキハウス</h3>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">沖縄上陸1食目は、超有名ステーキ！ 🥩</p>
+                                        </div>
+                                        <a href="https://www.google.com/maps/dir/?api=1&destination=ジャッキーステーキハウス&travelmode=driving" target="_blank" class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> マップ</a>
+                                    </div>
+                                    <div id="day1-2" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 relative">
+                                            <button id="photo-change-btn-day1-2" onclick="window.openMediaSelector('day1-2', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day1-2" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="ステーキ">
+                                            <p class="font-bold text-teal-700">沖縄といえばステーキ！地元民にも愛される超人気店で、ジューシーなお肉をガッツリ頬張りましょう🥩🔥</p>
+                                            <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-100 mt-2 space-y-1.5">
+                                                <h5 class="font-bold text-slate-800 text-[11px]"><i class="fa-solid fa-square-parking text-sky-500 mr-1"></i>駐車場について</h5>
+                                                <p class="text-[10px] text-slate-600 leading-relaxed font-bold">敷地内駐車場9〜10台分（軽1台含む）あり。</p>
+                                                <p class="text-[10px] text-slate-600 leading-relaxed">満車の場合は、スタッフへ声をかけると案内があります。</p>
+                                                <div class="border-t border-slate-200 pt-1.5">
+                                                    <a href="https://share.google/3dskFIvAeQnoEX2bP" target="_blank" class="text-blue-500 hover:text-blue-600 underline font-bold text-[10px] inline-block mt-0.5" onclick="event.stopPropagation()"><i class="fa-solid fa-square-parking"></i> タイムズ西1丁目 マップ</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-slate-500 text-[11px]"><i class="fa-solid fa-car text-slate-400"></i><span>車移動 約1時間35分</span></div>
+                            
+                            <!-- 🌟 途中休憩・トイレ場所 (1日目 伊芸SA) -->
+                            <div class="pl-10 -my-1 space-y-1.5 z-10 relative">
+                                <div class="bg-teal-50 border border-teal-100 rounded-lg p-2 max-w-[240px] shadow-sm">
+                                    <button onclick="window.toggleAccordion('rest-day1-1')" class="w-full flex justify-between items-center text-[10px] font-bold text-teal-800">
+                                        <span><i class="fa-solid fa-restroom text-sky-500 mr-1"></i>途中休憩・トイレ場所を確認する</span>
+                                        <i class="fa-solid fa-chevron-down transition-transform text-[8px]"></i>
+                                    </button>
+                                    <div id="rest-day1-1" class="memo-content">
+                                        <div class="pt-1.5 mt-1.5 border-t border-teal-100 text-[10px] space-y-0.5">
+                                            <p class="text-sky-600 font-bold">空港・那覇出発から約35分後</p>
+                                            <p class="font-bold text-slate-700">📍 伊芸SA (沖縄自動車道)</p>
+                                            <p class="text-slate-500 text-[9px]">綺麗な海の絶景を展望台から見渡すことができる人気休憩スポットです。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 14:15 古宇利ビーチ -->
+                            <div id="card-day1-kouri" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="1" data-start="14:15" data-end="16:00">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">14:15 ~ 16:00</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day1-3')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <h3 class="font-bold text-slate-800 text-sm inline-block">古宇利ビーチ 遊泳</h3>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">青い海の上を渡る古宇利大橋のふもと 🏝️</p>
+                                        </div>
+                                        <a href="https://www.google.com/maps/dir/?api=1&destination=古宇利ビーチ&travelmode=driving" target="_blank" class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> マップ</a>
+                                    </div>
+                                    <div id="day1-3" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 relative">
+                                            <button id="photo-change-btn-day1-3" onclick="window.openMediaSelector('day1-3', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day1-3" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="古宇利ビーチ">
+                                            <p class="font-bold text-teal-700">エメラルドグリーンの超透明な海へダイブ！まるでポストカードのような絶景ビーチで最高の夏休みを🏖️🐠</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-slate-500 text-[11px]"><i class="fa-solid fa-car text-slate-400"></i><span>車移動 約15分</span></div>
+                            
+                            <!-- 16:30 古宇利タワー -->
+                            <div id="card-day1-tower" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="1" data-start="16:30" data-end="17:00">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">16:30 ~ 17:00</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day1-4')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <h3 class="font-bold text-slate-800 text-sm">古宇利オーシャンタワー</h3>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">パノラマ絶景とシェルミュージアム 🐚</p>
+                                        </div>
+                                        <a href="https://www.google.com/maps/dir/?api=1&destination=古宇利オーシャンタワー&travelmode=driving" target="_blank" class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> マップ</a>
+                                    </div>
+                                    <div id="day1-4" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 relative">
+                                            <button id="photo-change-btn-day1-4" onclick="window.openMediaSelector('day1-4', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day1-4" src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=1000&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="タワー">
+                                            <p class="font-bold text-teal-700">自動運転カートで登るパノラマ展望台！古宇利ブルーの海と空が広がる絶景に感動間違いなしです✨📸</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-slate-500 text-[11px]"><i class="fa-solid fa-car text-slate-400"></i><span>車移動 約10分</span></div>
+                            
+                            <!-- 17:30 ハートロック -->
+                            <div id="card-day1-heart" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="1" data-start="17:30" data-end="17:50">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">17:30 ~ 17:50</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day1-5')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <h3 class="font-bold text-slate-800 text-sm">古宇利島ハートロック</h3>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">ティーヌ浜にある恋人の聖地 🖤</p>
+                                        </div>
+                                        <a href="https://www.google.com/maps/dir/?api=1&destination=ハートロック+古宇利島&travelmode=driving" target="_blank" class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> マップ</a>
+                                    </div>
+                                    <div id="day1-5" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 relative">
+                                            <button id="photo-change-btn-day1-5" onclick="window.openMediaSelector('day1-5', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day1-5" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="ハートロック">
+                                            <p class="font-bold text-teal-700">恋人の聖地と呼ばれるティーヌ浜。波に削られたハート型の岩は、写真映えバツグンです🖤</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-slate-500 text-[11px]"><i class="fa-solid fa-car text-slate-400"></i><span>車移動 約45分</span></div>
+
+                            <!-- 1日目途中休憩２ -->
+                            <div class="pl-10 -my-1 space-y-1.5 z-10 relative">
+                                <div class="bg-teal-50 border border-teal-100 rounded-lg p-2 max-w-[240px] shadow-sm">
+                                    <button onclick="window.toggleAccordion('acc-famima-nakijin')" class="w-full flex justify-between items-center text-[10px] font-bold text-teal-800">
+                                        <span><i class="fa-solid fa-restroom text-sky-500 mr-1"></i>買出し・トイレ場所を確認する</span>
+                                        <i class="fa-solid fa-chevron-down transition-transform text-[8px]"></i>
+                                    </button>
+                                    <div id="acc-famima-nakijin" class="memo-content">
+                                        <div class="pt-1.5 mt-1.5 border-t border-teal-100 text-[10px] space-y-0.5">
+                                            <p class="text-sky-600 font-bold">古宇利島出発から約15分後の場所</p>
+                                            <p class="font-bold text-slate-700">📍 ファミマ 今帰仁仲宗根店</p>
+                                            <p class="text-slate-500 text-[9px]">ホテルに入る前のドリンクや、夜用の追加のお酒・おやつの買出しに便利です。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 18:45 ホテル -->
+                            <div id="card-day1-hotel" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="1" data-start="18:45" data-end="19:20">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">18:45</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day1-6')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <span class="bg-indigo-100 text-indigo-800 text-[9px] font-bold px-1.5 py-0.5 rounded mr-1">STAY</span>
+                                            <h3 class="font-bold text-slate-800 text-sm inline-block">オリオンホテル モトブ</h3>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">チェックイン・全室オーシャンフロント 🏨</p>
+                                        </div>
+                                        <a href="https://www.google.com/maps/dir/?api=1&destination=ホテルオリオンモトブリゾート＆スパ&travelmode=driving" target="_blank" class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> マップ</a>
+                                    </div>
+                                    <div id="day1-6" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-3 relative">
+                                            <button id="photo-change-btn-day1-6" onclick="window.openMediaSelector('day1-6', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day1-6" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="ホテル">
+                                            <p class="font-bold text-teal-800">全室オーシャンフロントの贅沢リゾート！目の前に広がるエメラルドグリーンの海と伊江島の景色に癒されましょう🌴</p>
+                                            
+                                            <!-- 最寄りコンビニ -->
+                                            <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-100 space-y-1.5">
+                                                <h5 class="font-bold text-slate-800 text-[11px]"><i class="fa-solid fa-store text-emerald-500 mr-1"></i>ホテル最寄りのコンビニ</h5>
+                                                <p class="text-[11px] font-bold text-slate-700">📍 ローソン 海洋博公園前店（徒歩約5分）</p>
+                                                <p class="text-red-600 font-extrabold text-[11px] leading-relaxed">
+                                                    <i class="fa-solid fa-circle-exclamation mr-1"></i> 明日の朝は各自で朝食となるため、ここで翌朝の朝食の買い出しをお願いします！
+                                                </p>
+                                                <a href="https://maps.google.com/?q=ローソン+海洋博公園前店" target="_blank" class="text-blue-500 hover:text-blue-600 underline font-bold text-[10px] inline-block mt-1" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> コンビニアクセスマップ</a>
+                                            </div>
+                                            <div class="text-center pt-2">
+                                                <a href="https://www.okinawaresort-orion.com/" target="_blank" class="text-sky-500 hover:text-sky-600 underline font-bold text-xs"><i class="fa-solid fa-globe"></i> ホテル公式サイトはこちら</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-emerald-600 text-[11px]"><i class="fa-solid fa-person-walking text-emerald-500"></i><span class="font-bold">徒歩 約5分</span></div>
+                            
+                            <!-- 🔔 19:20 ちぬまん -->
+                            <div id="card-day1-dinner" class="relative pl-6 ml-4 pb-8 timeline-card" data-day="1" data-start="19:20" data-end="21:20">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-amber-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">19:20頃</span>
+                                <div class="bg-gradient-to-r from-amber-50/80 to-yellow-50/80 rounded-2xl p-3.5 shadow-md border-2 border-amber-300 cursor-pointer card-body" onclick="window.toggleAccordion('day1-7')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <span class="bg-rose-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full mr-1"><i class="fa-solid fa-bell animate-pulse"></i> 予約済み</span>
+                                            <span class="bg-teal-100 text-teal-800 text-[9px] font-bold px-1.5 py-0.5 rounded border border-teal-200">2時間制</span>
+                                            <h3 class="font-black text-slate-800 text-sm mt-1">沖縄料理 ちぬまん 本部店</h3>
+                                            <p class="text-[11px] text-teal-600 font-bold mt-0.5">島唄ライブと郷土料理 🍻</p>
+                                        </div>
+                                        <a href="https://www.google.com/maps/dir/?api=1&destination=沖縄料理ちぬまん+本部町&travelmode=driving" target="_blank" class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> マップ</a>
+                                    </div>
+                                    <div id="day1-7" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-amber-200 text-xs text-slate-600 space-y-2 relative">
+                                            <button id="photo-change-btn-day1-7" onclick="window.openMediaSelector('day1-7', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day1-7" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl mb-2" alt="ちぬまん">
+                                            <p class="font-bold text-teal-800">島唄の生ライブを聴きながら、オリオンビールで乾杯！沖縄の夜をみんなでワイワイ楽しみましょう🍻🎶</p>
+                                            <div class="grid grid-cols-2 gap-y-1.5 gap-x-2 text-slate-700 bg-white p-2.5 rounded-xl border border-amber-100 mt-2">
+                                                <div>👥 <strong>人数:</strong> 11名</div>
+                                                <div>📝 <strong>予約名:</strong> 後藤駿太 様</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 2日目 -->
+                    <div id="shiori-scroll-container-2" class="w-full shrink-0 h-full overflow-y-auto p-4 space-y-4">
+                        <div id="timeline-day2" class="space-y-4 pb-32 pt-2">
+                            
+                            <!-- 08:45 出発 -->
+                            <div id="card-day2-start" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="2" data-start="08:45" data-end="09:15">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">08:45</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 card-body">
+                                    <h3 class="font-bold text-slate-800 text-sm">ホテル出発 🚗</h3>
+                                    <p class="text-[11px] text-rose-500 font-bold mt-0.5">※各自朝食を済ませて元気に出発しましょう！☀️ (08:45出発)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-slate-500 text-[11px]"><i class="fa-solid fa-car text-slate-400"></i><span>車移動 約30分</span></div>
+
+                            <!-- 2日目途中休憩 -->
+                            <div class="pl-10 -my-1 space-y-1.5 z-10 relative">
+                                <div class="bg-teal-50 border border-teal-100 rounded-lg p-2 max-w-[240px] shadow-sm">
+                                    <button onclick="window.toggleAccordion('rest-day2-1')" class="w-full flex justify-between items-center text-[10px] font-bold text-teal-800">
+                                        <span><i class="fa-solid fa-store text-emerald-500 mr-1"></i>買出し・トイレ場所を確認する</span>
+                                        <i class="fa-solid fa-chevron-down transition-transform text-[8px]"></i>
+                                    </button>
+                                    <div id="rest-day2-1" class="memo-content">
+                                        <div class="pt-1.5 mt-1.5 border-t border-teal-100 text-[10px] space-y-0.5">
+                                            <p class="text-sky-600 font-bold">ホテル出発から約15分後の場所</p>
+                                            <p class="font-bold text-slate-700">📍 ファミマ 今帰仁仲宗根店</p>
+                                            <p class="text-slate-500 text-[9px]">ジャングリアへ登る前の、最後の自販機・トイレ緊急スポットです。しっかり済ませておきましょう。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ジャングリア -->
+                            <div id="card-day2-junglia" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="2" data-start="09:30" data-end="18:00">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-rose-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">09:30 ~ 18:00</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day2-2')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <span class="bg-rose-100 text-rose-800 text-[9px] font-bold px-1.5 py-0.5 rounded mr-1">NEW OPEN!</span>
+                                            <h3 class="font-bold text-slate-800 text-sm inline-block">JUNGLIA OKINAWA</h3>
+                                            <p class="text-[11px] text-rose-500 font-bold mt-0.5">やんばる大自然アドベンチャーパーク 🦖</p>
+                                        </div>
+                                        <a href="https://www.google.com/maps/dir/?api=1&destination=JUNGLIA+沖縄&travelmode=driving" target="_blank" class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> マップ</a>
+                                    </div>
+                                    <div id="day2-2" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-4 relative">
+                                            <button id="photo-change-btn-day2-2" onclick="window.openMediaSelector('day2-2', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day2-2" src="https://images.unsplash.com/photo-1506477331477-33d5d8b3dc85?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="ジャングリア">
+                                            <p class="font-bold text-teal-700">話題の新テーマパークへ！恐竜が潜む森をバギーで駆け抜け、気球でやんばるの絶景を見下ろす大興奮のアドベンチャー🦖🌋</p>
+                                            
+                                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1">
+                                                <h4 class="font-bold text-slate-800 text-xs">🎫 チケット情報</h4>
+                                                <p>通常チケット: 大人7枚 / 子ども2枚</p>
+                                                <p>プレミアム(スカイフェニックス)4枚</p>
+                                            </div>
+
+                                            <div class="bg-sky-50 p-3 rounded-xl border border-sky-100 space-y-2.5">
+                                                <h4 class="font-bold text-sky-800 text-xs flex items-center gap-1.5 mb-2"><i class="fa-regular fa-clock"></i> 園内スケジュール詳細</h4>
+                                                
+                                                <!-- 09:30 ダイナソーサファリ -->
+                                                <div class="bg-white p-2.5 rounded-lg border border-sky-100 flex flex-col gap-1.5 relative overflow-hidden shadow-sm">
+                                                    <div class="absolute top-0 left-0 w-1 h-full bg-sky-400"></div>
+                                                    <div class="flex justify-between items-start pl-1 gap-2">
+                                                        <div class="flex-grow min-w-0">
+                                                            <span class="text-[10px] font-black text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded inline-block mb-0.5">09:30</span>
+                                                            <span class="font-bold text-slate-800 text-xs ml-1 block leading-tight">ダイナソー サファリ</span>
+                                                        </div>
+                                                        <a href="https://junglia.jp/attractions/dinosaur-safari" target="_blank" onclick="event.stopPropagation()" class="text-[9px] text-sky-500 hover:text-sky-600 border border-sky-200 bg-sky-50 px-1.5 py-0.5 rounded flex items-center gap-1 transition shrink-0 whitespace-nowrap mt-0.5"><i class="fa-solid fa-link"></i> 詳細</a>
+                                                    </div>
+                                                    <p class="text-[10px] text-slate-500 pl-1">肉食恐竜に追われる大迫力の装甲車ライド！🦖</p>
+                                                </div>
+
+                                                <!-- 10:45 ファインディング ダイナソーズ -->
+                                                <div class="bg-white p-2.5 rounded-lg border border-sky-100 flex flex-col gap-1.5 relative overflow-hidden shadow-sm">
+                                                    <div class="absolute top-0 left-0 w-1 h-full bg-sky-400"></div>
+                                                    <div class="flex justify-between items-start pl-1 gap-2">
+                                                        <div class="flex-grow min-w-0">
+                                                            <span class="text-[10px] font-black text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded inline-block mb-0.5">10:45</span>
+                                                            <span class="font-bold text-slate-800 text-xs ml-1 block leading-tight">ファインディング ダイナソーズ</span>
+                                                        </div>
+                                                        <a href="https://junglia.jp/attractions/finding-dinosaurs" target="_blank" onclick="event.stopPropagation()" class="text-[9px] text-sky-500 hover:text-sky-600 border border-sky-200 bg-sky-50 px-1.5 py-0.5 rounded flex items-center gap-1 transition shrink-0 whitespace-nowrap mt-0.5"><i class="fa-solid fa-link"></i> 詳細</a>
+                                                    </div>
+                                                    <p class="text-[10px] text-slate-500 pl-1">迷子の恐竜を探す探検アトラクション🦕</p>
+                                                </div>
+
+                                                <!-- 11:45 TAM TAM TRAM -->
+                                                <div class="bg-white p-2.5 rounded-lg border border-sky-100 flex flex-col gap-1.5 relative overflow-hidden shadow-sm">
+                                                    <div class="absolute top-0 left-0 w-1 h-full bg-sky-400"></div>
+                                                    <div class="flex justify-between items-start pl-1 gap-2">
+                                                        <div class="flex-grow min-w-0">
+                                                            <span class="text-[10px] font-black text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded inline-block mb-0.5">11:45</span>
+                                                            <span class="font-bold text-slate-800 text-xs ml-1 block leading-tight">TAM TAM TRAM（タム タム トラム）</span>
+                                                        </div>
+                                                        <a href="https://junglia.jp/attractions/tam-tam-tram" target="_blank" onclick="event.stopPropagation()" class="text-[9px] text-sky-500 hover:text-sky-600 border border-sky-200 bg-sky-50 px-1.5 py-0.5 rounded flex items-center gap-1 transition shrink-0 whitespace-nowrap mt-0.5"><i class="fa-solid fa-link"></i> 詳細</a>
+                                                    </div>
+                                                    <p class="text-[10px] text-slate-500 pl-1">ジャングルをゆったりと巡る愉快なトラム体験🌴</p>
+                                                    <p class="text-[9px] font-bold text-rose-500 pl-1 mt-0.5"><i class="fa-solid fa-circle-exclamation"></i> スカイフェニックスメンバーはここで別行動</p>
+                                                </div>
+
+                                                <!-- 11:30 スカイフェニックス -->
+                                                <div class="bg-rose-50 p-2.5 rounded-lg border border-rose-200 flex flex-col gap-1.5 relative overflow-hidden shadow-sm">
+                                                    <div class="absolute top-0 left-0 w-1 h-full bg-rose-500"></div>
+                                                    <div class="flex justify-between items-start pl-1 gap-2">
+                                                        <div class="flex-grow min-w-0">
+                                                            <span class="text-[10px] font-black text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded border border-rose-200 inline-block mb-0.5">11:30 ~ 11:50</span>
+                                                            <span class="font-bold text-rose-800 text-xs ml-1 block leading-tight"><i class="fa-solid fa-ticket text-rose-500 mr-1"></i>スカイフェニックス</span>
+                                                        </div>
+                                                        <a href="https://junglia.jp/attractions/sky-phoenix" target="_blank" onclick="event.stopPropagation()" class="text-[9px] text-rose-500 hover:text-rose-600 border border-rose-200 bg-white px-1.5 py-0.5 rounded flex items-center gap-1 transition shrink-0 whitespace-nowrap mt-0.5"><i class="fa-solid fa-link"></i> 詳細</a>
+                                                    </div>
+                                                    <p class="text-[10px] text-rose-700 font-bold pl-1">やんばるの大自然と海を見渡す絶景の空の旅✨（予約済）</p>
+                                                    <p class="text-[9px] text-slate-600 pl-1 bg-white inline-block px-1.5 py-0.5 rounded mt-0.5 border border-rose-100">搭乗：たかふみ、しゅんた、まゆみ、としたか</p>
+                                                </div>
+
+                                                <!-- 12:15 パノラマダイニング -->
+                                                <div class="bg-amber-50 p-2.5 rounded-lg border border-amber-200 flex flex-col gap-1.5 relative overflow-hidden shadow-sm">
+                                                    <div class="absolute top-0 left-0 w-1 h-full bg-amber-400"></div>
+                                                    <div class="flex justify-between items-start pl-1 gap-2">
+                                                        <div class="flex-grow min-w-0">
+                                                            <span class="text-[10px] font-black text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded inline-block mb-0.5">12:15頃</span>
+                                                            <span class="font-bold text-amber-900 text-xs ml-1 block leading-tight"><i class="fa-solid fa-utensils text-amber-500 mr-1"></i>パノラマダイニング</span>
+                                                        </div>
+                                                        <a href="https://junglia.jp/food" target="_blank" onclick="event.stopPropagation()" class="text-[9px] text-amber-600 hover:text-amber-700 border border-amber-200 bg-white px-1.5 py-0.5 rounded flex items-center gap-1 transition shrink-0 whitespace-nowrap mt-0.5"><i class="fa-solid fa-link"></i> 詳細</a>
+                                                    </div>
+                                                    <p class="text-[10px] text-amber-800 font-bold pl-1">大自然を眺めながら絶品ランチでエネルギーチャージ🍽️（予約済）</p>
+                                                </div>
+
+                                                <!-- 13:00 トレジャーファイト -->
+                                                <div class="bg-white p-2.5 rounded-lg border border-sky-100 flex flex-col gap-1.5 relative overflow-hidden shadow-sm">
+                                                    <div class="absolute top-0 left-0 w-1 h-full bg-sky-400"></div>
+                                                    <div class="flex justify-between items-start pl-1 gap-2">
+                                                        <div class="flex-grow min-w-0">
+                                                            <span class="text-[10px] font-black text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded inline-block mb-0.5">13:00</span>
+                                                            <span class="font-bold text-slate-800 text-xs ml-1 block leading-tight">トレジャー ファイト</span>
+                                                        </div>
+                                                        <a href="https://junglia.jp/attractions/treasure-fight" target="_blank" onclick="event.stopPropagation()" class="text-[9px] text-sky-500 hover:text-sky-600 border border-sky-200 bg-sky-50 px-1.5 py-0.5 rounded flex items-center gap-1 transition shrink-0 whitespace-nowrap mt-0.5"><i class="fa-solid fa-link"></i> 詳細</a>
+                                                    </div>
+                                                    <p class="text-[10px] text-slate-500 pl-1">みんなで協力してジャングルの謎を解くバトルゲーム💎</p>
+                                                </div>
+
+                                                <!-- 14:00 ツリートップトレッキング -->
+                                                <div class="bg-white p-2.5 rounded-lg border border-sky-100 flex flex-col gap-1.5 relative overflow-hidden shadow-sm">
+                                                    <div class="absolute top-0 left-0 w-1 h-full bg-sky-400"></div>
+                                                    <div class="flex justify-between items-start pl-1 gap-2">
+                                                        <div class="flex-grow min-w-0">
+                                                            <span class="text-[10px] font-black text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded inline-block mb-0.5">14:00</span>
+                                                            <span class="font-bold text-slate-800 text-xs ml-1 block leading-tight">ツリートップトレッキング</span>
+                                                        </div>
+                                                        <a href="https://junglia.jp/attractions/treetop-trekking" target="_blank" onclick="event.stopPropagation()" class="text-[9px] text-sky-500 hover:text-sky-600 border border-sky-200 bg-sky-50 px-1.5 py-0.5 rounded flex items-center gap-1 transition shrink-0 whitespace-nowrap mt-0.5"><i class="fa-solid fa-link"></i> 詳細</a>
+                                                    </div>
+                                                    <p class="text-[10px] text-slate-500 pl-1">木々の上に張り巡らされたスリル満点のアスレチックコース🌲</p>
+                                                </div>
+
+                                                <!-- 15:15 ホライゾンバルーン -->
+                                                <div class="bg-white p-2.5 rounded-lg border border-sky-100 flex flex-col gap-1.5 relative overflow-hidden shadow-sm">
+                                                    <div class="absolute top-0 left-0 w-1 h-full bg-sky-400"></div>
+                                                    <div class="flex justify-between items-start pl-1 gap-2">
+                                                        <div class="flex-grow min-w-0">
+                                                            <span class="text-[10px] font-black text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded inline-block mb-0.5">15:15</span>
+                                                            <span class="font-bold text-slate-800 text-xs ml-1 block leading-tight">ホライゾン バルーン</span>
+                                                        </div>
+                                                        <a href="https://junglia.jp/attractions/horizon-balloon" target="_blank" onclick="event.stopPropagation()" class="text-[9px] text-sky-500 hover:text-sky-600 border border-sky-200 bg-sky-50 px-1.5 py-0.5 rounded flex items-center gap-1 transition shrink-0 whitespace-nowrap mt-0.5"><i class="fa-solid fa-link"></i> 詳細</a>
+                                                    </div>
+                                                    <p class="text-[10px] text-slate-500 pl-1">パノラマビューを楽しめる夕暮れ時の気球体験🌅</p>
+                                                </div>
+
+                                                <!-- 16:00 お土産散策 -->
+                                                <div class="bg-purple-50 p-2.5 rounded-lg border border-purple-100 flex flex-col gap-1.5 relative overflow-hidden shadow-sm">
+                                                    <div class="absolute top-0 left-0 w-1 h-full bg-purple-400"></div>
+                                                    <div class="flex justify-between items-start pl-1 gap-2">
+                                                        <div class="flex-grow min-w-0">
+                                                            <span class="text-[10px] font-black text-purple-600 bg-purple-100 px-1.5 py-0.5 rounded inline-block mb-0.5">16:00</span>
+                                                            <span class="font-bold text-slate-800 text-xs ml-1 block leading-tight"><i class="fa-solid fa-bag-shopping text-purple-500 mr-1"></i>お土産散策</span>
+                                                        </div>
+                                                        <a href="https://junglia.jp/goods" target="_blank" onclick="event.stopPropagation()" class="text-[9px] text-purple-500 hover:text-purple-600 border border-purple-200 bg-purple-50 px-1.5 py-0.5 rounded flex items-center gap-1 transition shrink-0 whitespace-nowrap mt-0.5"><i class="fa-solid fa-link"></i> ショップ</a>
+                                                    </div>
+                                                    <p class="text-[10px] text-slate-600 pl-1">ジャングリア限定のオリジナルグッズをみんなでチェック🛍️</p>
+                                                </div>
+
+                                                <!-- 16:30 スパ ジャングリア -->
+                                                <div class="bg-teal-50 p-2.5 rounded-lg border border-teal-200 flex flex-col gap-1.5 relative overflow-hidden shadow-sm">
+                                                    <div class="absolute top-0 left-0 w-1 h-full bg-teal-500"></div>
+                                                    <div class="flex justify-between items-start pl-1 gap-2">
+                                                        <div class="flex-grow min-w-0">
+                                                            <span class="text-[10px] font-black text-teal-700 bg-teal-100 px-1.5 py-0.5 rounded border border-teal-200 inline-block mb-0.5">16:30</span>
+                                                            <span class="font-bold text-teal-900 text-xs ml-1 block leading-tight"><i class="fa-solid fa-hot-tub-person text-teal-600 mr-1"></i>スパ ジャングリア</span>
+                                                        </div>
+                                                        <a href="https://junglia.jp/spa" target="_blank" onclick="event.stopPropagation()" class="text-[9px] text-teal-600 hover:text-teal-700 border border-teal-200 bg-white px-1.5 py-0.5 rounded flex items-center gap-1 transition shrink-0 whitespace-nowrap mt-0.5"><i class="fa-solid fa-link"></i> 詳細</a>
+                                                    </div>
+                                                    <p class="text-[10px] text-teal-800 font-bold pl-1">遊び疲れた体を癒やす、やんばるの絶景スパ＆温泉💆‍♀️</p>
+                                                </div>
+                                            </div>
+
+                                            <!-- 園内マップ画像表示 -->
+                                            <div class="relative border border-slate-200 rounded-xl overflow-hidden mt-3">
+                                                <img id="photo-img-junglia-map" src="https://placehold.co/600x400/eef2ff/334155?text=Junglia+Map" class="w-full h-auto object-cover" alt="園内マップ">
+                                                <button id="photo-change-btn-junglia-map" onclick="window.openMediaSelector('junglia-map', event)" class="hidden absolute top-1 right-1 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition" onclick="event.stopPropagation()"><i class="fa-solid fa-map"></i> マップ変更</button>
+                                                <span class="absolute bottom-2 left-2 bg-black/50 text-white text-[9px] px-2 py-0.5 rounded">園内マップ</span>
+                                            </div>
+
+                                            <div class="text-center pt-2 border-t border-slate-100">
+                                                <a href="https://junglia.jp/" target="_blank" onclick="event.stopPropagation()" class="text-sky-500 hover:text-sky-600 underline font-bold text-xs"><i class="fa-solid fa-globe"></i> 公式サイトへ</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-slate-500 text-[11px]"><i class="fa-solid fa-car text-slate-400"></i><span>車移動 約30分</span></div>
+
+                            <!-- 2日目途中休憩２ -->
+                            <div class="pl-10 -my-1 space-y-1.5 z-10 relative">
+                                <div class="bg-teal-50 border border-teal-100 rounded-lg p-2 max-w-[240px] shadow-sm">
+                                    <button onclick="window.toggleAccordion('rest-day2-2')" class="w-full flex justify-between items-center text-[10px] font-bold text-teal-800">
+                                        <span><i class="fa-solid fa-store text-emerald-500 mr-1"></i>買出し・トイレ場所を確認する</span>
+                                        <i class="fa-solid fa-chevron-down transition-transform text-[8px]"></i>
+                                    </button>
+                                    <div id="rest-day2-2" class="memo-content">
+                                        <div class="pt-1.5 mt-1.5 border-t border-teal-100 text-[10px] space-y-0.5">
+                                            <p class="text-sky-600 font-bold">スパ（温泉）出発から約20分後の場所</p>
+                                            <p class="font-bold text-slate-700">📍 ファミマ 本部大浜店</p>
+                                            <p class="text-slate-500 text-[9px]">広々とした店舗で、夜の買い出しにも大変便利なコンビニです。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 18:30 ホテル帰館 -->
+                            <div id="card-day2-hotel-return" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="2" data-start="18:30" data-end="19:00">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">18:30</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day2-hotel-return')">
+                                    <div class="flex justify-between items-start">
+                                        <div class="flex-grow min-w-0">
+                                            <span class="bg-indigo-100 text-indigo-800 text-[9px] font-bold px-1.5 py-0.5 rounded mr-1">帰館</span>
+                                            <h3 class="font-bold text-slate-800 text-sm inline-block">ホテル帰館 (オリオンホテル)</h3>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">夜の宴に向けて一度お部屋でお着替え 🏨</p>
+                                        </div>
+                                    </div>
+                                    <div id="day2-hotel-return" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-3 relative">
+                                            <button id="photo-change-btn-day2-hotel-return" onclick="window.openMediaSelector('day2-hotel-return', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day2-hotel-return" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="オリオンホテル">
+                                            <p class="font-bold text-teal-800">お部屋に戻ってリフレッシュ！夜の宴に向けて準備しましょう🌴</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-emerald-600 text-[11px] font-bold"><i class="fa-solid fa-person-walking text-emerald-500"></i><span>🚶 館内移動ですぐ</span></div>
+
+                            <!-- カリー -->
+                            <div id="card-day2-dinner" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="2" data-start="19:00" data-end="20:30">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">19:00 ~ 20:30</span>
+                                <div class="bg-gradient-to-r from-emerald-50/80 to-teal-50/80 rounded-2xl p-3.5 shadow-md border-2 border-emerald-300 cursor-pointer card-body" onclick="window.toggleAccordion('day2-4')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <span class="bg-rose-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full mr-1"><i class="fa-solid fa-bell animate-pulse"></i> 予約済み</span>
+                                            <span class="bg-teal-100 text-teal-800 text-[9px] font-bold px-1.5 py-0.5 rounded border border-teal-200">⏱️ 90分制</span>
+                                            <h3 class="font-black text-slate-800 text-sm mt-1">沖縄居酒屋 嘉例（カリー）［ホテル内］</h3>
+                                            <p class="text-[11px] text-teal-600 font-bold mt-0.5">🌺 堺三枝家合流！最高の夜にカリー！ 🍻</p>
+                                        </div>
+                                        <a href="https://www.google.com/maps/dir/?api=1&destination=ホテルオリオンモトブ+嘉例" target="_blank" class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> マップ</a>
+                                    </div>
+                                    <div id="day2-4" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-emerald-200 text-xs text-slate-600 space-y-2 relative">
+                                            <button id="photo-change-btn-day2-4" onclick="window.openMediaSelector('day2-4', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day2-4" src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl mb-2" alt="カリー">
+                                            <p class="font-bold text-teal-800">ここから堺三枝家も合流してさらに賑やかに！地元の美味しい料理とお酒で、最高の宴の始まりです🥂✨</p>
+                                            <div class="bg-white p-2.5 rounded-xl border border-emerald-100 text-slate-700 mt-2">
+                                                📢 <strong>堺三枝家（正典、綾、冬瑚ちゃん）がここから合流！</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- パーティー買い出し -->
+                            <div class="pl-10 -my-1 space-y-1.5 z-10 relative">
+                                <div class="flex items-center gap-2 text-emerald-600 text-[11px] font-bold">
+                                    <i class="fa-solid fa-person-walking text-emerald-500"></i><span>🚶 徒歩 約5分</span>
+                                </div>
+                                <div class="bg-teal-50 border border-teal-100 rounded-lg p-2 max-w-[240px] shadow-sm">
+                                    <button onclick="window.toggleAccordion('rest-day2-3')" class="w-full flex justify-between items-center text-[10px] font-bold text-teal-800">
+                                        <span><i class="fa-solid fa-store text-emerald-500 mr-1"></i>パーティー用の買出しへ！</span>
+                                        <i class="fa-solid fa-chevron-down transition-transform text-[8px]"></i>
+                                    </button>
+                                    <div id="rest-day2-3" class="memo-content">
+                                        <div class="pt-1.5 mt-1.5 border-t border-teal-100 text-[10px] space-y-1.5">
+                                            <p class="font-bold text-slate-800">📍 ローソン 海洋博公園前店</p>
+                                            <p class="text-slate-600 font-bold leading-relaxed text-[10px]">カリーでの食事後、歩いてすぐのコンビニへ！夜のパーティー用のお酒やおつまみをみんなで調達しましょう🍻</p>
+                                            <a href="https://maps.google.com/?q=ローソン+海洋博公園前店" target="_blank" class="text-blue-500 hover:text-blue-600 underline font-bold text-[10px] inline-block mt-0.5" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> コンビニアクセスマップ</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-emerald-600 text-[11px] font-bold"><i class="fa-solid fa-person-walking text-emerald-500"></i><span>🚶 徒歩 約5分で部屋へ</span></div>
+
+                            <!-- パーティータイム -->
+                            <div id="card-day2-party" class="relative pl-6 ml-4 pb-8 timeline-card" data-day="2" data-start="20:30" data-end="23:59">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-purple-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">20:30 ~</span>
+                                <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-3.5 shadow-sm border border-purple-100 cursor-pointer card-body" onclick="window.toggleAccordion('day2-5')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <span class="bg-purple-100 text-purple-800 text-[9px] font-bold px-1.5 py-0.5 rounded mr-1">NIGHT イベント</span>
+                                            <h3 class="font-bold text-slate-800 text-sm mt-1">🎉 たかふみ・しゅんた部屋でパーティー！</h3>
+                                            <p class="text-[11px] text-purple-600 font-bold mt-0.5">家族全員集合！特別な沖縄ラストナイト 🍰✨</p>
+                                        </div>
+                                    </div>
+                                    <div id="day2-5" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-purple-200 text-xs text-slate-600 relative space-y-2">
+                                            <button id="photo-change-btn-day2-5" onclick="window.openMediaSelector('day2-5', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day2-5" src="https://images.unsplash.com/photo-1572915354964-b049d562208a?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl mb-2" alt="パーティー">
+                                            <p class="font-bold text-purple-800">旅行最後の夜は、たかふみ・しゅんた部屋に大集合！家族みんなで思い出を語り明かそう🎉🍷</p>
+                                            <p class="font-bold text-slate-800 mt-2">買ってきた好きな飲み物やおつまみでワイワイ楽しみましょう！</p>
+                                            <p class="text-[11px] text-rose-600 bg-rose-50 p-2.5 rounded-lg border border-rose-100 font-bold">📢 子供たちも一緒に、全員参加で最高の夜を満喫しましょう🍷</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 3日目 -->
+                    <div id="shiori-scroll-container-3" class="w-full shrink-0 h-full overflow-y-auto p-4 space-y-4">
+                        <div id="timeline-day3" class="space-y-4 pb-32 pt-2">
+                            
+                            <!-- 07:30 朝食 -->
+                            <div id="card-day3-breakfast" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="3" data-start="07:30" data-end="08:20">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">07:30</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day3-1')">
+                                    <div class="flex justify-between items-center gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <span class="bg-sky-100 text-sky-800 text-[9px] font-bold px-1.5 py-0.5 rounded mr-1">朝食ビュッフェ</span>
+                                            <h3 class="font-bold text-slate-800 text-sm mt-1">🥞 ホテル朝食ビュッフェ シリウス</h3>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">「シリウス」で美味しい朝食ビュッフェを堪能 🥞</p>
+                                        </div>
+                                    </div>
+                                    <div id="day3-1" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 relative">
+                                            <button id="photo-change-btn-day3-1" onclick="window.openMediaSelector('day3-1', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day3-1" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="シリウス">
+                                            <p class="font-bold text-teal-700">最終日の朝も美味しいビュッフェから！食べ逃した沖縄グルメをしっかり味わいましょう🥐☕️</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 08:20 出発 -->
+                            <div id="card-day3-departure" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="3" data-start="08:20" data-end="08:50">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">08:20</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 card-body">
+                                    <h3 class="font-bold text-slate-800 text-sm">🔑 ホテルチェックアウト・出発</h3>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">荷物をまとめて車へ！忘れ物に注意🚗</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-slate-500 text-[11px]"><i class="fa-solid fa-car text-slate-400"></i><span>🚗 車移動 約25分</span></div>
+                            
+                            <!-- 美ら海 -->
+                            <div id="card-day3-churaumi" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="3" data-start="08:50" data-end="11:00">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">08:50 ~ 11:00</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day3-2')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <span class="bg-sky-100 text-sky-800 text-[9px] font-bold px-1.5 py-0.5 rounded mr-1">世界最大級</span>
+                                            <h3 class="font-bold text-slate-800 text-sm mt-1">🐋 沖縄美ら海水族館</h3>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">巨大ジンベエザメと優雅に泳ぐイトマキエイ 🐋</p>
+                                        </div>
+                                        <a href="https://www.google.com/maps/dir/?api=1&destination=沖縄美ら海水族館&travelmode=driving" target="_blank" class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> マップ</a>
+                                    </div>
+                                    <div id="day3-2" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 relative">
+                                            <button id="photo-change-btn-day3-2" onclick="window.openMediaSelector('day3-2', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day3-2" src="https://images.unsplash.com/photo-1506477331477-33d5d8b3dc85?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="美ら海">
+                                            <p class="font-bold text-teal-700">巨大なシアター大水槽！真横を優雅に泳ぐジンベエザメやマナティーたちの可愛さに子供たちも大興奮間違いなし！🐋🫧</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-slate-500 text-[11px]"><i class="fa-solid fa-car text-slate-400"></i><span>🚗 車移動 約1時間20分</span></div>
+
+                            <!-- 3日目途中休憩 -->
+                            <div class="pl-10 -my-1 space-y-1.5 z-10 relative">
+                                <div class="bg-teal-50 border border-teal-100 rounded-lg p-2 max-w-[240px] shadow-sm">
+                                    <button onclick="window.toggleAccordion('rest-day3-1')" class="w-full flex justify-between items-center text-[10px] font-bold text-teal-800">
+                                        <span><i class="fa-solid fa-restroom text-sky-500 mr-1"></i>途中休憩・トイレ場所を確認する</span>
+                                        <i class="fa-solid fa-chevron-down transition-transform text-[8px]"></i>
+                                    </button>
+                                    <div id="rest-day3-1" class="memo-content">
+                                        <div class="pt-1.5 mt-1.5 border-t border-teal-100 text-[10px] space-y-0.5">
+                                            <p class="text-sky-600 font-bold">水族館出発から約60分後の場所</p>
+                                            <p class="font-bold text-slate-700">📍 中城PA (高速道路)</p>
+                                            <p class="text-slate-500 text-[9px]">安全な高速道路の休憩エリア。軽くストレッチしてドライブに備えましょう。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- A&W -->
+                            <div id="card-day3-lunch" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="3" data-start="12:30" data-end="13:30">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">12:30 ~ 13:30</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day3-3')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <h3 class="font-bold text-slate-800 text-sm">A&W 美浜店 (エンダー)</h3>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">アメリカン極厚バーガー 🍔 (敷地内駐車場あり)</p>
+                                        </div>
+                                        <a href="https://www.google.com/maps/dir/?api=1&destination=AW+美浜店&travelmode=driving" target="_blank" class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> マップ</a>
+                                    </div>
+                                    <div id="day3-3" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 bg-amber-50/40 p-2.5 rounded-xl border border-amber-100 relative">
+                                            <button id="photo-change-btn-day3-3" onclick="window.openMediaSelector('day3-3', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day3-3" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl mb-2" alt="エンダーバーガー">
+                                            <p class="font-bold text-teal-700">沖縄発祥のファストフード『エンダー』！名物のカーリーフライと、アメリカンな特大バーガーにかぶりつこう🍔🍟</p>
+                                            <p class="text-rose-600 font-bold mt-2 border-t border-amber-200 pt-2">📢 堺三枝家はここで解散・お見送りとなります。楽しい思い出をありがとう！</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-slate-500 text-[11px]"><i class="fa-solid fa-car text-slate-400"></i><span>🚗 車移動 約5分</span></div>
+                            
+                            <!-- アメリカンビレッジ -->
+                            <div id="card-day3-american" class="relative pl-6 border-l-2 border-dashed border-sky-300 ml-4 timeline-card" data-day="3" data-start="13:40" data-end="14:45">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">13:40 ~ 14:45</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 cursor-pointer card-body" onclick="window.toggleAccordion('day3-4')">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex-grow min-w-0">
+                                            <h3 class="font-bold text-slate-800 text-sm">美浜アメリカンビレッジ</h3>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">カラフルでおしゃれな街並みを自由散策 🎡</p>
+                                        </div>
+                                        <a href="https://www.google.com/maps/dir/?api=1&destination=美浜アメリカンビレッジ&travelmode=driving" target="_blank" class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap" onclick="event.stopPropagation()"><i class="fa-solid fa-location-arrow"></i> マップ</a>
+                                    </div>
+                                    <div id="day3-4" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 relative">
+                                            <button id="photo-change-btn-day3-4" onclick="window.openMediaSelector('day3-4', event)" class="hidden absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-900 text-white text-[9px] font-bold px-2 py-1 rounded-xl border border-white/20 shadow-md z-30 transition"><i class="fa-solid fa-camera text-rose-400"></i> 写真変更</button>
+                                            <img id="photo-img-day3-4" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl" alt="アメリカンビレッジ">
+                                            <p class="font-bold text-teal-700">日本にいながら本場アメリカ西海岸にいるような異国情緒！オシャレな映えスポットでいっぱい写真を撮りましょう！🇺🇸🛍️</p>
+                                            
+                                            <!-- 駐車場情報 -->
+                                            <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-100 mt-2 space-y-1.5">
+                                                <h5 class="font-bold text-slate-800 text-[11px]"><i class="fa-solid fa-square-parking text-sky-500 mr-1"></i>駐車場について</h5>
+                                                <p class="text-[10px] text-slate-600 leading-relaxed font-bold">美浜の敷地内無料駐車場は複数あり、かなり広く人気エリアに集中しています。</p>
+                                                <p class="text-[10px] text-slate-600">※駐車場入り口にある「コナズコーヒー」というカフェを目印に目指して進むと大変スムーズです。</p>
+                                                <div class="border-t border-slate-200 pt-1.5">
+                                                    <a href="https://www.google.com/maps/dir/?api=1&destination=コナズコーヒー+アメリカンビレッジ" target="_blank" class="text-blue-500 hover:text-blue-600 underline font-bold text-[10px] inline-block mt-0.5" onclick="event.stopPropagation()"><i class="fa-solid fa-map-location-dot"></i> コナズコーヒーのマップリンク</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-slate-500 text-[11px]"><i class="fa-solid fa-car text-slate-400"></i><span>🚗 車移動 約39分</span></div>
+
+                            <!-- 3日目空港前の途中休憩 -->
+                            <div class="pl-10 -my-1 space-y-1.5 z-10 relative">
+                                <div class="bg-teal-50 border border-teal-100 rounded-lg p-2 max-w-[240px] shadow-sm">
+                                    <button onclick="window.toggleAccordion('acc-famima-urasoe')" class="w-full flex justify-between items-center text-[10px] font-bold text-teal-800">
+                                        <span><i class="fa-solid fa-restroom text-sky-500 mr-1"></i>買出し・トイレ場所を確認する</span>
+                                        <i class="fa-solid fa-chevron-down transition-transform text-[8px]"></i>
+                                    </button>
+                                    <div id="acc-famima-urasoe" class="memo-content">
+                                        <div class="pt-1.5 mt-1.5 border-t border-teal-100 text-[10px] space-y-0.5">
+                                            <p class="text-sky-600 font-bold">アメリカンビレッジ出発から約20分後の場所</p>
+                                            <p class="font-bold text-slate-700">📍 ファミマ 浦添牧港店</p>
+                                            <p class="text-slate-500 text-[9px]">バイパス沿いにあり駐車場も広々！那覇空港・レンタカー店に向かう前の最終スッキリ休憩スポットです。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 那覇空港 -->
+                            <div id="card-day3-airport" class="relative pl-6 ml-4 pb-8 timeline-card" data-day="3" data-start="15:30" data-end="17:10">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-500 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">15:30</span>
+                                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 card-body">
+                                    <h3 class="font-bold text-slate-800 text-sm">🎒 那覇空港到着・レンタカー返却</h3>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">レンタカーを無事返却しお疲れ様でした。最後のお土産選びと保安検査をスムーズに通る準備を！🛒✨</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pl-10 -my-2 text-sky-600 text-[11px] font-bold"><i class="fa-solid fa-plane text-sky-500"></i><span>✈️ ANA770 (17:10発 ➔ 19:05伊丹着)</span></div>
+
+                            <!-- 伊丹空港到着 晩ご飯 -->
+                            <div id="card-day3-itm-back" class="relative pl-6 ml-4 pb-8 timeline-card" data-day="3" data-start="19:05" data-end="23:59">
+                                <div class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-orange-400 border-2 border-white shadow"></div>
+                                <span class="text-xs font-bold text-slate-400 block mb-1">19:35頃</span>
+                                <div class="bg-gradient-to-r from-orange-50 to-amber-50 rounded-2xl p-3.5 shadow-sm border border-orange-100 cursor-pointer card-body" onclick="window.toggleAccordion('day3-6')">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <h3 class="font-bold text-slate-800 text-sm">🛬 伊丹空港到着・どこかで晩ご飯</h3>
+                                            <p class="text-[11px] text-orange-600 font-bold mt-0.5">お疲れ様でした！旅行の締めくくりに美味しいご飯！🍜✨</p>
+                                        </div>
+                                    </div>
+                                    <div id="day3-6" class="memo-content">
+                                        <div class="mt-3 pt-3 border-t border-orange-200 text-xs text-slate-600 relative space-y-2">
+                                            <p class="font-bold text-slate-800">今回の旅のベストショットや楽しかった思い出をお互いに見せ合いながら、次回の旅行計画をワイワイ語り合いましょう！空港周辺での「551蓬莱」などもおすすめ！🍜✨</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ==================== TAB 2: SNSタイムライン ==================== -->
+            <div id="tab-sns" class="tab-content space-y-4 h-full overflow-y-auto p-4">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                    <div class="flex justify-between items-center border-b border-slate-50 pb-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-camera-retro text-rose-500 text-lg animate-pulse"></i>
+                            <h3 class="text-sm font-bold text-slate-800">沖縄の思い出を共有！</h3>
+                        </div>
+                        <button onclick="window.openProfileEdit()" class="text-[10px] text-teal-600 bg-teal-50 hover:bg-teal-100 px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1">
+                            <i class="fa-solid fa-user-pen"></i> 名前を変更
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        写真や動画をタイムラインにリアルタイムで投稿できます。複数選択も可能です！バックグラウンドで自動的に超高画質リサイズ＆圧縮してFirestoreエラーなしで安全に送信します。
+                    </p>
+                    <div id="offline-queue-bar" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-3 text-xs flex justify-between items-center">
+                        <span class="font-bold"><i class="fa-solid fa-cloud-arrow-up text-amber-500 animate-pulse"></i> 電波復旧時に自動送信する投稿が <span id="queue-count">0</span> 件あります</span>
+                        <button onclick="window.retryOfflineQueue()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px] px-2.5 py-1 rounded-lg">今すぐ再送</button>
+                    </div>
+                    <button onclick="window.openTweetModal()" class="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5 shadow-lg shadow-rose-100 transition transform hover:scale-[1.01]">
+                        <i class="fa-solid fa-feather-pointed"></i> 写真・つぶやきを投稿
+                    </button>
+                </div>
+                <div id="sns-feed" class="space-y-3.5 pb-32">
+                    <div class="text-center py-8 text-slate-400 text-xs">
+                        <i class="fa-solid fa-spinner animate-spin text-lg mb-2"></i>
+                        <p>タイムラインを読み込んでいます...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 隠しファイルインプット -->
+        <input type="file" id="media-spot-file-input" accept="image/*" class="hidden" onchange="window.handleSpotSelect(event)">
+
+        <!-- ==================== CROPPER MODAL (写真トリミング) ==================== -->
+        <div id="crop-modal" class="hidden fixed inset-0 bg-black z-[9999] flex flex-col transition-opacity duration-300">
+            <div class="flex justify-between items-center bg-black text-white p-4 shrink-0 shadow-md z-10">
+                <button onclick="window.cancelCrop()" class="text-sm font-bold text-slate-300 hover:text-white transition px-2 py-1">スキップ/取消</button>
+                <div class="text-center flex flex-col items-center">
+                    <h3 id="crop-modal-title" class="text-xs font-black tracking-widest text-slate-200">表示範囲を調整</h3>
+                    <span id="crop-queue-count" class="hidden text-[9px] bg-rose-500 text-white px-1.5 py-0.5 rounded-sm mt-0.5 font-bold">残りX枚</span>
+                </div>
+                <button onclick="window.executeCrop()" class="bg-teal-500 hover:bg-teal-400 text-white px-5 py-1.5 rounded-full text-xs font-bold transition shadow-lg">決定</button>
+            </div>
+            <div class="flex-grow relative overflow-hidden bg-zinc-950 flex items-center justify-center p-2">
+                <img id="crop-image-target" class="block max-w-full max-h-full">
+            </div>
+            <div class="p-4 bg-black text-center text-[10px] text-slate-400 shrink-0 font-bold tracking-wide">
+                <i class="fa-solid fa-hand-pointer text-slate-500 mb-1"></i><br>
+                枠のサイズは固定されています。<br>写真をドラッグして位置を、ピンチしてズームを調整してください。
+            </div>
+        </div>
+
+        <!-- ==================== ヘッダー写真管理モーダル ==================== -->
+        <div id="cover-manager-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[9999] flex items-center justify-center p-4">
+            <div class="w-full max-w-sm bg-white rounded-3xl p-5 space-y-4 shadow-2xl flex flex-col max-h-[85vh] animate-slideUp">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-3 shrink-0">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base">ヘッダー写真の管理</h3>
+                        <p class="text-[10px] text-slate-400 mt-0.5">追加した写真は数秒ごとに切り替わります</p>
+                    </div>
+                    <button onclick="window.closeCoverManager()" class="text-slate-400 hover:text-slate-600 text-lg transition"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div id="cover-manager-grid" class="flex-grow overflow-y-auto space-y-3 pb-2 pt-1"></div>
+                <div class="pt-3 border-t border-slate-100 shrink-0">
+                    <button onclick="document.getElementById('cover-add-input').click()" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 rounded-xl text-xs flex justify-center items-center gap-1.5 shadow-md transition">
+                        <i class="fa-solid fa-plus"></i> 新しい写真を追加する
+                    </button>
+                    <input type="file" id="cover-add-input" accept="image/*" multiple class="hidden" onchange="window.handleCoverAddSelect(event)">
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 新規投稿モーダル ==================== -->
+        <div id="tweet-modal" class="hidden fixed inset-0 bg-black/50 z-[9999] flex items-end justify-center">
+            <div class="w-full max-w-md bg-white rounded-t-3xl p-5 space-y-4 animate-slideUp">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                    <h3 class="font-bold text-slate-800 text-base">タイムラインに新規投稿</h3>
+                    <button onclick="window.closeTweetModal()" class="text-slate-400 hover:text-slate-600 text-lg"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="space-y-3">
+                    <div class="bg-sky-50 p-3 rounded-xl border border-sky-100 flex justify-between items-center">
+                        <span class="text-xs text-slate-500">投稿メンバー:</span><span id="tweet-author-display" class="text-xs font-bold text-sky-800">-</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">メッセージ (任意)</label>
+                        <textarea id="tweet-text" rows="3" placeholder="いま古宇利島！海が綺麗すぎる！" class="w-full p-2.5 text-xs rounded-xl border border-slate-200 focus:ring-sky-500 focus:border-sky-500 focus:outline-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">写真を選択</label>
+                        <div class="flex flex-col gap-2">
+                            <label class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 p-3 rounded-xl border border-dashed border-slate-300 flex flex-col justify-center items-center cursor-pointer transition">
+                                <i class="fa-solid fa-photo-film text-slate-400 text-lg mb-1"></i><span class="text-[10px] font-bold text-center">複数の写真をえらぶ<br>(自動的に最適化されます)</span>
+                                <input type="file" id="tweet-image-input" accept="image/*" multiple class="hidden" onchange="window.compressAndPreviewMultipleMedia(event)">
+                            </label>
+                            <div id="media-previews-container" class="flex flex-wrap gap-2 pt-1.5"></div>
+                        </div>
+                        <span id="compression-loader" class="hidden text-[10px] text-sky-600 font-bold mt-1.5 flex items-center gap-1.5 animate-pulse">
+                            <i class="fa-solid fa-spinner animate-spin"></i> 最適化しています...
+                        </span>
+                    </div>
+                </div>
+                <div class="pt-2">
+                    <button onclick="window.submitTweet()" id="btn-submit-tweet" class="w-full bg-gradient-to-r from-sky-500 to-blue-500 text-white font-bold py-3 rounded-xl text-xs flex justify-center items-center gap-1.5 shadow-lg shadow-sky-100"><i class="fa-solid fa-paper-plane"></i> 送信する</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== プロフィール編集モーダル ==================== -->
+        <div id="profile-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4">
+            <div class="w-full max-w-sm bg-white rounded-3xl p-6 space-y-4 shadow-2xl animate-slideUp">
+                <div class="text-center">
+                    <div class="bg-sky-100 text-sky-600 rounded-full w-14 h-14 flex items-center justify-center mx-auto text-xl mb-2"><i class="fa-solid fa-face-smile"></i></div>
+                    <h3 id="profile-modal-title" class="font-bold text-slate-800 text-lg">プロフィールの編集</h3>
+                    <p id="profile-modal-desc" class="text-[11px] text-slate-400 mt-1">つぶやきや写真を投稿する際のお名前を入力してください</p>
+                </div>
+                <div class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">お名前 (ニックネーム・個人名) *</label>
+                        <input type="text" id="profile-name-input" placeholder="例：しゅんた、まゆみ、まさのり" class="w-full p-3 text-xs rounded-xl border border-slate-200 focus:ring-sky-500 focus:border-sky-500 focus:outline-none">
+                    </div>
+                </div>
+                <div class="pt-2">
+                    <button onclick="window.saveUserProfile()" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 rounded-xl text-xs flex justify-center items-center gap-1 shadow-md"><i class="fa-solid fa-check"></i> <span id="profile-submit-btn-text">この設定で保存する</span></button>
+                    <button id="profile-cancel-btn" onclick="window.closeProfileEdit()" class="hidden w-full mt-2 bg-slate-100 text-slate-600 font-bold py-2.5 rounded-xl text-xs">キャンセル</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 画像ビューア ==================== -->
+        <div id="media-viewer" class="hidden fixed inset-0 bg-black/95 z-[9999] flex flex-col justify-between p-4">
+            <div class="flex justify-between items-center text-white z-50">
+                <span id="viewer-info" class="text-xs font-bold text-slate-300">投稿者: -</span>
+                <button onclick="window.closeMediaViewer()" class="bg-white/10 hover:bg-white/20 text-white rounded-full w-9 h-9 flex items-center justify-center text-base transition"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex-grow flex items-center justify-center p-2 overflow-hidden relative">
+                <button id="viewer-prev" onclick="window.navigateViewer(-1)" class="absolute left-4 bg-black/40 text-white hover:bg-black/60 rounded-full w-10 h-10 flex items-center justify-center z-50 text-lg transition"><i class="fa-solid fa-chevron-left"></i></button>
+                <img id="viewer-img" src="" class="hidden max-w-full max-h-full object-contain rounded-lg shadow-xl" alt="拡大画像">
+                <button id="viewer-next" onclick="window.navigateViewer(1)" class="absolute right-4 bg-black/40 text-white hover:bg-black/60 rounded-full w-10 h-10 flex items-center justify-center z-50 text-lg transition"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="flex flex-col items-center justify-center gap-3 pt-2 pb-4 text-white z-50">
+                <p id="viewer-index-display" class="text-xs text-slate-400 font-bold">1 / 1</p>
+                <a id="viewer-download" href="" download="okinawa_media" class="bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs py-2.5 px-6 rounded-full flex items-center gap-2 shadow-lg transition"><i class="fa-solid fa-circle-down"></i> スマートフォンに保存</a>
+            </div>
+        </div>
+
+        <!-- ==================== 削除確認モーダル ==================== -->
+        <div id="delete-confirm-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4">
+            <div class="w-full max-w-xs bg-white rounded-3xl p-5 space-y-4 shadow-2xl text-center animate-slideUp">
+                <div class="bg-rose-50 text-rose-500 rounded-full w-12 h-12 flex items-center justify-center mx-auto text-xl"><i class="fa-solid fa-trash-can"></i></div>
+                <div><h4 class="font-bold text-slate-800 text-sm">投稿を完全に消しますか？</h4><p class="text-[10px] text-slate-400 mt-1">この操作は元に戻せません。</p></div>
+                <div class="flex gap-2 pt-1.5">
+                    <button onclick="window.closeDeleteConfirmModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-2.5 rounded-xl text-xs transition">戻る</button>
+                    <button id="btn-execute-delete" onclick="window.executePostDelete()" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 rounded-xl text-xs transition">削除する</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== ホームガイドモーダル ==================== -->
+        <div id="home-guide-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[9999] flex items-center justify-center p-4">
+            <div class="w-full max-w-sm bg-white rounded-3xl p-6 space-y-4 shadow-2xl relative animate-slideUp">
+                <button onclick="window.closeHomeGuideModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg transition"><i class="fa-solid fa-xmark"></i></button>
+                <div class="text-center">
+                    <div class="bg-sky-100 text-sky-600 rounded-full w-12 h-12 flex items-center justify-center mx-auto text-lg mb-2"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3 class="font-bold text-slate-800 text-base">ホーム画面に追加</h3>
+                    <p class="text-[11px] text-slate-400 mt-0.5">次回から全画面でサクサク快適に起動できます！</p>
+                </div>
+                <div class="space-y-3 text-xs text-slate-700">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1.5">
+                        <h4 class="font-bold text-slate-800 text-[11px] flex items-center gap-1.5"><i class="fa-brands fa-apple text-slate-900 text-sm"></i> iPhone (Safari) の場合</h4>
+                        <ol class="list-decimal pl-4 space-y-1 text-[10px] text-slate-600"><li>画面下の「共有」ボタンをタップ。</li><li>「<strong>ホーム画面に追加</strong>」をタップ。</li><li>「追加」をタップして完了！</li></ol>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1.5">
+                        <h4 class="font-bold text-slate-800 text-[11px] flex items-center gap-1.5"><i class="fa-brands fa-android text-emerald-500 text-sm"></i> Android (Chrome) の場合</h4>
+                        <ol class="list-decimal pl-4 space-y-1 text-[10px] text-slate-600"><li>画面右上の「メニュー」をタップ。</li><li>「<strong>ホーム画面に追加</strong>」をタップ.</li><li>案内に従って「追加」をタップして完了！</li></ol>
+                    </div>
+                </div>
+                <button onclick="window.closeHomeGuideModal()" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-2.5 rounded-xl text-xs flex justify-center items-center gap-1 shadow-md transition">了解！</button>
+            </div>
+        </div>
+
+        <!-- ==================== ボトムナビゲーション ==================== -->
+        <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-2 pt-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] px-2 z-[100] text-center shadow-[0_-8px_20px_rgba(0,0,0,0.08)] sm:rounded-b-3xl sm:bottom-6 sm:pb-2">
+            <button onclick="window.switchTab('shiori')" id="nav-shiori" class="nav-btn py-1 text-[11px] font-bold text-sky-500 flex flex-col items-center gap-0.5 transition"><i class="fa-solid fa-map-location text-xl"></i> しおり</button>
+            <button onclick="window.switchTab('sns')" id="nav-sns" class="nav-btn py-1 text-[11px] font-bold text-slate-400 flex flex-col items-center gap-0.5 relative transition">
+                <i class="fa-solid fa-camera-retro text-xl"></i> おきなわなう！
+                <span id="sns-badge" class="hidden absolute top-0 right-6 w-2 h-2 bg-rose-500 rounded-full border border-white"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 🌟 Firebase Modules 🌟 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, arrayUnion, setDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getStorage, ref as storageRef, uploadString, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+        const userFirebaseConfig = {
+          apiKey: "AIzaSyCeSLy-BEBxi9zGEROlMdnx_MPAZS7YSTE",
+          authDomain: "okinawa2026-dddd3.firebaseapp.com",
+          projectId: "okinawa2026-dddd3",
+          storageBucket: "okinawa2026-dddd3.firebasestorage.app",
+          messagingSenderId: "296422475335",
+          appId: "1:296422475335:web:c911c30044208655785362",
+          measurementId: "G-11XCYM1W2B"
+        };
+        
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : userFirebaseConfig;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'okinawa2026-dddd3';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        window.auth = auth; 
+        const db = getFirestore(app);
+        const storage = getStorage(app); 
+
+        let currentUser = null;
+        let tweetsUnsubscribe = null;
+        window.isInitialLoad = true; 
+        window.tweetsListGlobal = []; 
+        window.currentTargetSpotId = null;
+
+        async function initAuth() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) { await signInWithCustomToken(auth, __initial_auth_token); } 
+                else { await signInAnonymously(auth); }
+            } catch (error) {
+                console.error("Auth error:", error);
+                document.getElementById('auth-status').innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400"></i> オフライン`;
+                window.useLocalFallback();
+            }
+        }
+        initAuth();
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user) {
+                document.getElementById('auth-status').innerHTML = `<span class="inline-block w-2 h-2 bg-emerald-500 rounded-full mr-1 animate-pulse"></span> 同期中`;
+                setupRealtimeTweets();
+                setupRealtimeSettings(); 
+                setupRealtimeSpotPhotos();
+                window.processOfflineQueue();
+            } else {
+                document.getElementById('auth-status').innerHTML = `<span class="inline-block w-2 h-2 bg-rose-500 rounded-full mr-1"></span> オフライン`;
+            }
+        });
+
+        window.addEventListener('online', () => { if (currentUser) { window.processOfflineQueue(); } });
+
+        function setupRealtimeSettings() {
+            if (!currentUser) return;
+            const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'tweets', 'cover_settings');
+            onSnapshot(settingsRef, (docSnap) => {
+                if (docSnap.exists() && docSnap.data().coverImages) {
+                    const coverImages = docSnap.data().coverImages;
+                    if (Array.isArray(coverImages) && coverImages.length > 0) {
+                        window.headerSlidesArray = coverImages;
+                        window.currentHeaderSlideIndex = 0;
+                        window.startHeaderSlideshow(); 
+                        if(!document.getElementById('cover-manager-modal').classList.contains('hidden')) { window.renderCoverManagerGrid(); }
+                    } else {
+                        window.headerSlidesArray = [];
+                        window.startHeaderSlideshow();
+                        if(!document.getElementById('cover-manager-modal').classList.contains('hidden')) { window.renderCoverManagerGrid(); }
+                    }
+                }
+            }, (error) => { console.error("Failed to sync cover images:", error); });
+        }
+
+        function setupRealtimeSpotPhotos() {
+            if (!currentUser) return;
+            const spotPhotosRef = doc(db, 'artifacts', appId, 'public', 'data', 'tweets', 'shiori_photos');
+            onSnapshot(spotPhotosRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    Object.keys(data).forEach(spotId => {
+                        const imgEl = document.getElementById(`photo-img-${spotId}`);
+                        if (imgEl) { imgEl.src = data[spotId]; }
+                    });
+                }
+            }, (error) => { console.error("Failed to sync spot photos:", error); });
+        }
+
+        window.uploadBase64Image = async function(dataUrl, folderPath) {
+            const fileName = `img_${Date.now()}_${Math.floor(Math.random()*1000)}.jpg`;
+            const imgRef = storageRef(storage, `artifacts/${appId}/public/data/${folderPath}/${fileName}`);
+            await uploadString(imgRef, dataUrl, 'data_url');
+            return await getDownloadURL(imgRef);
+        };
+
+        let cropperInstance = null;
+        let cropTargetContext = { type: null, spotId: null };
+        let cropQueue = [];
+        let croppedResults = [];
+
+        window.openCoverManager = function() {
+            window.renderCoverManagerGrid();
+            document.body.style.overflow = 'hidden'; 
+            document.getElementById('cover-manager-modal').classList.remove('hidden');
+        };
+
+        window.closeCoverManager = function() {
+            document.body.style.overflow = '';
+            document.getElementById('cover-manager-modal').classList.add('hidden');
+        };
+
+        window.renderCoverManagerGrid = function() {
+            const grid = document.getElementById('cover-manager-grid');
+            grid.innerHTML = '';
+            if(!window.headerSlidesArray || window.headerSlidesArray.length === 0) {
+                grid.innerHTML = '<div class="text-center text-xs text-slate-400 py-6">現在、写真が登録されていません</div>';
+                return;
+            }
+            window.headerSlidesArray.forEach((src, idx) => {
+                grid.innerHTML += `
+                    <div class="relative rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm flex flex-col">
+                        <div class="w-full aspect-[16/7] relative">
+                            <img src="${src}" class="w-full h-full object-cover">
+                            <span class="absolute top-2 left-2 bg-black/70 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-1 rounded-lg border border-white/20 shadow-sm">${idx + 1}枚目</span>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 flex justify-between items-center border-t border-slate-200">
+                            <div class="flex gap-1.5">
+                                <button onclick="window.moveCoverImage(${idx}, -1)" class="w-8 h-8 bg-white border border-slate-300 text-slate-600 hover:bg-slate-100 rounded-lg flex items-center justify-center disabled:opacity-30 disabled:hover:bg-white transition" ${idx === 0 ? 'disabled' : ''}><i class="fa-solid fa-arrow-up"></i></button>
+                                <button onclick="window.moveCoverImage(${idx}, 1)" class="w-8 h-8 bg-white border border-slate-300 text-slate-600 hover:bg-slate-100 rounded-lg flex items-center justify-center disabled:opacity-30 disabled:hover:bg-white transition" ${idx === window.headerSlidesArray.length - 1 ? 'disabled' : ''}><i class="fa-solid fa-arrow-down"></i></button>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="window.duplicateCoverImage(${idx})" class="px-3 h-8 bg-sky-100 text-sky-600 font-bold text-[10px] rounded-lg flex items-center justify-center hover:bg-sky-200 transition"><i class="fa-solid fa-copy mr-1.5"></i> 複製</button>
+                                <button onclick="window.deleteCoverImage(${idx})" class="w-8 h-8 bg-rose-100 text-rose-500 hover:bg-rose-200 rounded-lg flex items-center justify-center transition"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        };
+
+        window.saveCoverSettingsAndUpdate = async function(newArray, message) {
+            if (!currentUser) { window.showAlert("認証エラー: クラウドに接続されていないため変更を保存できません。"); return; }
+            const overlay = document.getElementById('upload-loading-overlay');
+            overlay.classList.remove('hidden');
+            try {
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'tweets', 'cover_settings');
+                await setDoc(settingsRef, { coverImages: newArray }, { merge: true });
+                window.headerSlidesArray = newArray;
+                window.renderCoverManagerGrid();
+                if (message) { window.showRealtimeNotification(message); }
+                window.startHeaderSlideshow();
+            } catch(e) { console.error(e); window.showAlert("処理に失敗しました。"); } 
+            finally { overlay.classList.add('hidden'); }
+        };
+
+        window.deleteCoverImage = function(index) {
+            window.showConfirm("削除してよろしいですか？", async function() {
+                const newArray = [...window.headerSlidesArray]; newArray.splice(index, 1);
+                await window.saveCoverSettingsAndUpdate(newArray, "写真を削除しました 🗑️");
+            });
+        };
+
+        window.moveCoverImage = async function(index, direction) {
+            const newArray = [...window.headerSlidesArray];
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= newArray.length) return;
+            const temp = newArray[index]; newArray[index] = newArray[targetIndex]; newArray[targetIndex] = temp;
+            await window.saveCoverSettingsAndUpdate(newArray, "順番を変更しました 🔄");
+        };
+
+        window.duplicateCoverImage = async function(index) {
+            const newArray = [...window.headerSlidesArray];
+            newArray.splice(index + 1, 0, newArray[index]);
+            await window.saveCoverSettingsAndUpdate(newArray, "写真を複製しました 📄");
+        };
+
+        window.handleCoverAddSelect = function(event) {
+            const files = event.target.files;
+            if(!files || files.length === 0) return;
+            cropQueue = Array.from(files).map(file => ({ file: file, type: 'cover' }));
+            croppedResults = [];
+            processNextCrop();
+            event.target.value = '';
+        };
+
+        window.handleSpotSelect = function(event) {
+            const file = event.target.files[0];
+            if(!file || !window.currentTargetSpotId) return;
+            cropQueue = [{ file: file, type: 'spot', spotId: window.currentTargetSpotId }];
+            croppedResults = [];
+            processNextCrop();
+            event.target.value = '';
+        };
+
+        function processNextCrop() {
+            if (cropQueue.length === 0) {
+                if (croppedResults.length > 0) { window.saveCroppedCovers(); }
+                return;
+            }
+            updateCropModalUI();
+            const currentItem = cropQueue[0];
+            startCropProcess(currentItem.file, currentItem.type, currentItem.spotId);
+        }
+
+        function updateCropModalUI() {
+            const countBadge = document.getElementById('crop-queue-count');
+            if (cropQueue.length > 1) { countBadge.textContent = `残り ${cropQueue.length} 枚`; countBadge.classList.remove('hidden'); } 
+            else { countBadge.classList.add('hidden'); }
+        }
+
+        function startCropProcess(file, type, spotId) {
+            cropTargetContext = { type, spotId };
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgEl = document.getElementById('crop-image-target');
+                imgEl.src = e.target.result;
+                document.body.style.overflow = 'hidden'; 
+                document.getElementById('crop-modal').classList.remove('hidden');
+                if(cropperInstance) cropperInstance.destroy();
+                
+                let ratio = 16 / 9; 
+                let modalTitle = "表示範囲を調整";
+
+                if (type === 'cover') {
+                    modalTitle = "ヘッダー写真の表示範囲";
+                    const coverEl = document.getElementById('app-cover-image-1');
+                    if (coverEl && coverEl.clientWidth && coverEl.clientHeight) { ratio = coverEl.clientWidth / coverEl.clientHeight; } 
+                    else { ratio = 16 / 7; }
+                } else if (type === 'spot' && spotId) {
+                    modalTitle = "予定写真の表示範囲";
+                    const spotImgEl = document.getElementById('photo-img-' + spotId);
+                    if (spotImgEl && spotImgEl.clientWidth && spotImgEl.clientHeight) { ratio = spotImgEl.clientWidth / spotImgEl.clientHeight; } 
+                    else { ratio = 3 / 1; }
+                }
+
+                document.getElementById('crop-modal-title').textContent = modalTitle;
+                
+                cropperInstance = new Cropper(imgEl, {
+                    aspectRatio: ratio, viewMode: 1, dragMode: 'move', autoCropArea: 1,
+                    cropBoxMovable: false, cropBoxResizable: false, background: false, guides: true, center: true, highlight: false,
+                });
+            };
+            reader.readAsDataURL(file);
+        }
+
+        window.cancelCrop = function() {
+            if(cropperInstance) { cropperInstance.destroy(); cropperInstance = null; }
+            document.body.style.overflow = '';
+            document.getElementById('crop-modal').classList.add('hidden');
+            if (cropQueue.length > 0) { cropQueue.shift(); processNextCrop(); }
+        };
+
+        window.executeCrop = async function() {
+            if(!cropperInstance) return;
+            const canvas = cropperInstance.getCroppedCanvas({ maxWidth: 1200, maxHeight: 1200, fillColor: '#fff' });
+            if (!canvas) {
+                window.showAlert("画像の処理に失敗しました。別の画像で試してください。");
+                return window.cancelCrop();
+            }
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+            if(cropperInstance) { cropperInstance.destroy(); cropperInstance = null; }
+            document.body.style.overflow = '';
+            document.getElementById('crop-modal').classList.add('hidden');
+            
+            const currentItem = cropQueue.shift();
+            if (currentItem.type === 'cover') { croppedResults.push(dataUrl); processNextCrop(); } 
+            else if (currentItem.type === 'spot') { window.saveCroppedSpot(dataUrl, currentItem.spotId); }
+        };
+
+        window.saveCroppedCovers = async function() {
+            if (!currentUser) { window.showAlert("認証エラー: クラウドに接続されていないため保存できません。"); return; }
+            const overlay = document.getElementById('upload-loading-overlay');
+            overlay.classList.remove('hidden');
+            try {
+                const uploadPromises = croppedResults.map(dataUrl => window.uploadBase64Image(dataUrl, 'covers'));
+                const newUrls = await Promise.all(uploadPromises);
+                
+                const newArray = [...(window.headerSlidesArray || []), ...newUrls];
+                await window.saveCoverSettingsAndUpdate(newArray, `${newUrls.length}枚の新しいヘッダー写真を追加しました！📸`);
+                croppedResults = [];
+            } catch(e) { console.error(e); window.showAlert("保存に失敗しました。通信環境を確認してください。"); }
+            finally { overlay.classList.add('hidden'); }
+        };
+
+        window.saveCroppedSpot = async function(dataUrl, spotId) {
+            if (!currentUser) { window.showAlert("認証エラー: クラウドに接続されていないため写真を変更できません。"); return; }
+            const overlay = document.getElementById('upload-loading-overlay');
+            overlay.classList.remove('hidden');
+            try {
+                const imgRef = storageRef(storage, `artifacts/${appId}/public/data/spots/${spotId}.jpg`);
+                await uploadString(imgRef, dataUrl, 'data_url');
+                const downloadUrl = await getDownloadURL(imgRef);
+
+                const spotPhotosRef = doc(db, 'artifacts', appId, 'public', 'data', 'tweets', 'shiori_photos');
+                await setDoc(spotPhotosRef, { [spotId]: downloadUrl }, { merge: true });
+                window.showRealtimeNotification("予定の写真を変更しました！🏝️");
+            } catch(e) { console.error(e); window.showAlert("保存に失敗しました。通信環境を確認してください。"); } 
+            finally { overlay.classList.add('hidden'); }
+        };
+
+        window.useLocalFallback = function() {
+            if (!window.isInitialLoad) return; 
+            window.isInitialLoad = false;
+            const cached = safeGetItem('shiori_tweets_cache');
+            window.updateOfflineQueueUI(); 
+            
+            if (cached) {
+                try {
+                    const list = JSON.parse(cached); window.tweetsListGlobal = list; window.renderTweets(list); return;
+                } catch(e) { console.error(e); }
+            }
+            const fallbackTweets = [{
+                id: "fallback-seed-post", authorName: "しおり管理人", authorUid: "gemini-ai-guide",
+                text: "「おきなわなう！」へようこそ！現在はオフライン（機内・圏外）モードです🌺✈️\n電波がなくても写真やつぶやきの「投稿」ボタンを押して大丈夫！📸\n後で電波が復活したときに、自動でみんなのタイムラインに共有されます✨\nまずはここへ、今のワクワクな気持ちをコメントしてみましょう😆🍻",
+                mediaDataArray: ["https://images.unsplash.com/photo-1542259009477-d625272157b7?w=1000&auto=format&fit=crop"], mediaTypeArray: ["image"], likes: 7, comments: [{ authorName: "しおり管理人", text: "電波がなくても大丈夫！思い出はしっかり保存されて、あとで共有されますよ🏝️✨", timestamp: Date.now(), likes: 2 }], clientTimestamp: Date.now() - 1000
+            }];
+            window.tweetsListGlobal = fallbackTweets;
+            window.renderTweets(fallbackTweets);
+        };
+
+        function setupRealtimeTweets() {
+            if (!currentUser) return; 
+            if (tweetsUnsubscribe) tweetsUnsubscribe();
+            const tweetsCollection = collection(db, 'artifacts', appId, 'public', 'data', 'tweets');
+            const connectionTimeout = setTimeout(() => { if (window.isInitialLoad) { window.useLocalFallback(); } }, 8000);
+
+            tweetsUnsubscribe = onSnapshot(tweetsCollection, (snapshot) => {
+                clearTimeout(connectionTimeout); 
+                let tweetsList = [];
+                let hasNewPost = false; let newestPostAuthor = '';
+
+                snapshot.docChanges().forEach((change) => {
+                    if (change.type === 'added' && !window.isInitialLoad) {
+                        const data = change.doc.data();
+                        if (change.doc.id !== 'cover_settings' && change.doc.id !== 'shiori_photos') {
+                            const savedProfileStr = safeGetItem('shiori_user_profile_2026');
+                            const savedProfile = savedProfileStr ? JSON.parse(savedProfileStr) : {};
+                            if ((data.authorName || '誰か') !== (savedProfile.name || '')) {
+                                hasNewPost = true; newestPostAuthor = data.authorName || '誰か';
+                            }
+                        }
+                    }
+                });
+
+                if (snapshot.empty) { addGeminiSeedPost(); return; }
+
+                snapshot.forEach((doc) => {
+                    if (doc.id !== 'cover_settings' && doc.id !== 'shiori_photos') { 
+                        tweetsList.push({ id: doc.id, ...doc.data() }); 
+                    }
+                });
+
+                tweetsList.sort((a, b) => (b.clientTimestamp || 0) - (a.clientTimestamp || 0));
+                tweetsList = tweetsList.slice(0, 50);
+                window.tweetsListGlobal = tweetsList; 
+                
+                if (!window.isInitialLoad) {
+                    const lastView = parseInt(safeGetItem('shiori_sns_last_view_time') || '0');
+                    const activeTab = document.querySelector('.tab-content.active');
+                    const savedProfileStr = safeGetItem('shiori_user_profile_2026');
+                    const savedProfile = savedProfileStr ? JSON.parse(savedProfileStr) : {};
+                    const hasGenuineNewPost = tweetsList.some(tweet => (tweet.clientTimestamp || 0) > lastView && tweet.authorName !== (savedProfile.name || ''));
+                    if ((activeTab ? activeTab.id : '') !== 'tab-sns' && hasGenuineNewPost) { document.getElementById('sns-badge').classList.remove('hidden'); }
+                }
+
+                const cacheList = tweetsList.slice(0, 20);
+                const cleanCache = cacheList.map(t => ({ 
+                    id: t.id, authorName: t.authorName, authorUid: t.authorUid, text: t.text, 
+                    mediaDataArray: [], mediaTypeArray: [], likes: t.likes, comments: t.comments, clientTimestamp: t.clientTimestamp 
+                }));
+                safeSetItem('shiori_tweets_cache', JSON.stringify(cleanCache));
+                
+                if (window.isInitialLoad) { window.isInitialLoad = false; }
+                window.renderTweets(tweetsList);
+                if (hasNewPost) { window.showRealtimeNotification(`${newestPostAuthor}さんが新しく投稿しました！`); window.playNotificationSound(); }
+            }, (error) => { 
+                console.error("Firestore接続エラー:", error);
+                clearTimeout(connectionTimeout); 
+                window.useLocalFallback(); 
+            });
+        }
+
+        async function addGeminiSeedPost() {
+            if (!currentUser) return; 
+            try {
+                const tweetsCollection = collection(db, 'artifacts', appId, 'public', 'data', 'tweets');
+                await addDoc(tweetsCollection, {
+                    authorName: "しおり管理人", authorUid: "gemini-ai-guide", text: "「おきなわなう！」へようこそ！待ちに待った沖縄旅行がついにスタートです🌺✈️\n絶景ビーチやジャングリアでの思い出、珍事件までどんどんアップしてください📸\n電波がない場所で投稿しても、後で自動送信されるので安心です！\nさあ、みんなで最高の家族アルバムを作りましょう！最高の旅にカリー（乾杯）🍻✨", 
+                    mediaDataArray: ["https://images.unsplash.com/photo-1542259009477-d625272157b7?w=1000&auto=format&fit=crop"], mediaTypeArray: ["image"], likes: 7, 
+                    comments: [{ authorName: "しおり管理人", text: "さっそく、今の気分や出発前の様子を投稿してみませんか？😆", timestamp: Date.now(), likes: 3 }], 
+                    clientTimestamp: Date.now() - 1000, serverTimestamp: serverTimestamp()
+                });
+            } catch (e) { window.useLocalFallback(); }
+        }
+
+        window.processOfflineQueue = async function() {
+            if (!currentUser) return; 
+            const queueJSON = safeGetItem('shiori_offline_queue');
+            if (!queueJSON) return;
+            try {
+                let queue = JSON.parse(queueJSON);
+                if (queue.length === 0) return;
+                const tweetsCollection = collection(db, 'artifacts', appId, 'public', 'data', 'tweets');
+                const overlay = document.getElementById('upload-loading-overlay');
+                overlay.classList.remove('hidden');
+                let successCount = 0;
+                
+                let remainingQueue = [...queue];
+
+                for (let i = 0; i < queue.length; i++) {
+                    const post = queue[i];
+                    try {
+                        let uploadedUrls = post.mediaDataArray;
+                        
+                        if (post._isOffline && post.mediaDataArray.length > 0) {
+                            const uploadPromises = post.mediaDataArray.map(dataUrl => window.uploadBase64Image(dataUrl, 'tweets'));
+                            uploadedUrls = await Promise.all(uploadPromises);
+                        }
+                        
+                        await addDoc(tweetsCollection, { 
+                            authorName: post.authorName, authorUid: post.authorUid, text: post.text, 
+                            mediaDataArray: uploadedUrls, mediaTypeArray: post.mediaTypeArray, 
+                            likes: post.likes || 0, comments: post.comments || [], 
+                            clientTimestamp: post.clientTimestamp || Date.now(),
+                            serverTimestamp: serverTimestamp()
+                        });
+                        
+                        remainingQueue = remainingQueue.filter(item => item !== post);
+                        safeSetItem('shiori_offline_queue', JSON.stringify(remainingQueue));
+                        successCount++;
+                    } catch (err) {
+                        console.error("1件の投稿で通信エラー発生。中断します。", err);
+                        break; 
+                    }
+                }
+                
+                if (remainingQueue.length === 0) {
+                    safeRemoveItem('shiori_offline_queue');
+                    if(document.getElementById('offline-queue-bar')) document.getElementById('offline-queue-bar').classList.add('hidden');
+                } else {
+                    window.updateOfflineQueueUI();
+                }
+
+                if (successCount > 0) {
+                    window.showRealtimeNotification(`オフライン保存データ (${successCount}件) を同期しました！`);
+                }
+            } catch (e) { console.error("オフラインキュー処理エラー:", e); } 
+            finally { if(document.getElementById('upload-loading-overlay')) document.getElementById('upload-loading-overlay').classList.add('hidden'); }
+        };
+
+        window.retryOfflineQueue = function() { window.processOfflineQueue(); };
+
+        window.submitTweet = async function() {
+            const textInput = document.getElementById('tweet-text').value.trim();
+            const mediaInput = document.getElementById('tweet-image-input');
+            const files = mediaInput.files;
+
+            if (!textInput && files.length === 0) { alert("メッセージを入力するか、写真を選んでください！"); return; }
+            
+            // 【修正】Firebase認証が済んでいない状態でもエラーで止めず、一時保管（キュー）として処理するように変更
+            // if (!currentUser && window.navigator.onLine) {
+            //     alert("通信を初期化中です。少し待ってから再度お試しください。"); return;
+            // }
+
+            const savedProfileStr = safeGetItem('shiori_user_profile_2026');
+            const savedProfile = savedProfileStr ? JSON.parse(savedProfileStr) : {};
+            const authorName = savedProfile.name || 'ゲスト';
+            const authorUid = (window.auth && window.auth.currentUser) ? window.auth.currentUser.uid : 'offline-user';
+            
+            window.closeTweetModal();
+            const overlay = document.getElementById('upload-loading-overlay');
+            overlay.classList.remove('hidden');
+
+            try {
+                let compressedMediaArray = [];
+                let mediaTypeArray = [];
+                
+                if (files.length > 0) {
+                    const compressPromises = [];
+                    for (let i = 0; i < files.length; i++) {
+                        if (files[i].type.startsWith('image/')) {
+                            compressPromises.push(window.compressMedia(files[i]));
+                            mediaTypeArray.push('image');
+                        }
+                    }
+                    compressedMediaArray = await Promise.all(compressPromises);
+                }
+
+                if (window.navigator.onLine && window.auth.currentUser) {
+                    const uploadedUrls = await Promise.all(compressedMediaArray.map(dataUrl => window.uploadBase64Image(dataUrl, 'tweets')));
+                    
+                    const postData = { 
+                        authorName, authorUid, text: textInput, mediaDataArray: uploadedUrls, 
+                        mediaTypeArray, likes: 0, comments: [], 
+                        clientTimestamp: Date.now(),
+                        serverTimestamp: serverTimestamp()
+                    };
+                    const tweetsCollection = collection(db, 'artifacts', appId, 'public', 'data', 'tweets');
+                    await addDoc(tweetsCollection, postData);
+                    window.showRealtimeNotification("タイムラインに投稿しました！🌺");
+                } else {
+                    const postData = { 
+                        authorName, authorUid, text: textInput, mediaDataArray: compressedMediaArray, 
+                        mediaTypeArray, likes: 0, comments: [], clientTimestamp: Date.now(), _isOffline: true 
+                    };
+                    const queueJSON = safeGetItem('shiori_offline_queue');
+                    const queue = queueJSON ? JSON.parse(queueJSON) : [];
+                    queue.push(postData);
+                    const success = safeSetItem('shiori_offline_queue', JSON.stringify(queue));
+                    
+                    if (success) {
+                        window.showRealtimeNotification("オフラインのため端末に保存しました。電波が戻ると自動送信されます！📱");
+                        window.updateOfflineQueueUI();
+                    } else {
+                        window.showAlert("端末の保存容量が限界です。写真の枚数を減らすか、電波の良い場所で再度お試しください。");
+                    }
+                }
+
+                document.getElementById('tweet-text').value = '';
+                mediaInput.value = '';
+                document.getElementById('media-previews-container').innerHTML = '';
+            } catch (error) {
+                console.error("投稿エラー:", error);
+                window.showAlert("投稿処理でエラーが発生しました。通信環境を確認してください。");
+            } finally {
+                overlay.classList.add('hidden');
+            }
+        };
+
+        window.compressMedia = function(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const MAX_WIDTH = 600; 
+                        const scale = img.width > MAX_WIDTH ? MAX_WIDTH / img.width : 1;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = img.width * scale; canvas.height = img.height * scale;
+                        const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.5)); 
+                    };
+                    img.onerror = reject; img.src = e.target.result;
+                };
+                reader.onerror = reject; reader.readAsDataURL(file);
+            });
+        };
+
+        window.likeTweet = async function(tweetId) {
+            if (!window.navigator.onLine) { window.showAlert("オフラインでは「いいね」できません"); return; }
+            if (!currentUser) { window.showAlert("通信エラー: アプリをリロードしてください。"); return; }
+            try {
+                const tweetRef = doc(db, 'artifacts', appId, 'public', 'data', 'tweets', tweetId);
+                await updateDoc(tweetRef, { likes: increment(1) });
+            } catch (error) { console.error(error); }
+        };
+
+        window.submitComment = async function(tweetId) {
+            if (!currentUser) { window.showAlert("通信エラー: コメントを送信できません。"); return; }
+            const inputEl = document.getElementById(`comment-input-${tweetId}`);
+            const text = inputEl.value.trim();
+            if (!text) return;
+            const savedProfileStr = safeGetItem('shiori_user_profile_2026');
+            const savedProfile = savedProfileStr ? JSON.parse(savedProfileStr) : {};
+            const authorName = savedProfile.name || 'ゲスト';
+            try {
+                const tweetRef = doc(db, 'artifacts', appId, 'public', 'data', 'tweets', tweetId);
+                await updateDoc(tweetRef, { comments: arrayUnion({ authorName, text, timestamp: Date.now(), likes: 0 }) });
+                inputEl.value = '';
+            } catch (error) { console.error(error); }
+        };
+
+        window.likeComment = async function(tweetId, commentTimestamp, currentLikes) {
+            if (!window.navigator.onLine) return;
+            if (!currentUser) return;
+            try {
+                const tweetRef = doc(db, 'artifacts', appId, 'public', 'data', 'tweets', tweetId);
+                const tweetIndex = window.tweetsListGlobal.findIndex(t => t.id === tweetId);
+                if (tweetIndex > -1) {
+                    const comments = window.tweetsListGlobal[tweetIndex].comments;
+                    const commentIndex = comments.findIndex(c => c.timestamp === commentTimestamp);
+                    if (commentIndex > -1) {
+                        comments[commentIndex].likes = currentLikes + 1;
+                        await updateDoc(tweetRef, { comments: comments });
+                    }
+                }
+            } catch (e) { console.error(e); }
+        };
+
+        window.deleteTargetPostId = null;
+        
+        window.deleteTweetConfirm = function(tweetId) {
+            window.deleteTargetPostId = tweetId;
+            document.body.style.overflow = 'hidden';
+            document.getElementById('delete-confirm-modal').classList.remove('hidden');
+        };
+        
+        window.closeDeleteConfirmModal = function() {
+            window.deleteTargetPostId = null;
+            document.body.style.overflow = '';
+            document.getElementById('delete-confirm-modal').classList.add('hidden');
+        };
+        
+        window.executePostDelete = async function() {
+            if (!window.deleteTargetPostId) return;
+            if (!currentUser) { window.showAlert("通信エラー: 削除できません。"); return; }
+            
+            window.closeDeleteConfirmModal(); 
+            const overlay = document.getElementById('upload-loading-overlay');
+            overlay.classList.remove('hidden');
+
+            try {
+                const tweetRef = doc(db, 'artifacts', appId, 'public', 'data', 'tweets', window.deleteTargetPostId);
+                const tweetIndex = window.tweetsListGlobal.findIndex(t => t.id === window.deleteTargetPostId);
+                let tweetData = null;
+                if (tweetIndex > -1) {
+                    tweetData = window.tweetsListGlobal[tweetIndex];
+                }
+
+                await deleteDoc(tweetRef);
+                window.showRealtimeNotification("投稿を削除しました🗑️");
+
+                if (tweetData && tweetData.mediaDataArray && tweetData.mediaDataArray.length > 0) {
+                    for (const url of tweetData.mediaDataArray) {
+                        if (url.includes('firebasestorage')) {
+                            try {
+                                const imageRef = storageRef(storage, url);
+                                await deleteObject(imageRef);
+                            } catch (imgErr) {
+                                console.warn("画像削除スキップ:", imgErr);
+                            }
+                        }
+                    }
+                }
+            } catch (error) { 
+                console.error(error);
+                window.showAlert("削除に失敗しました。"); 
+            } finally {
+                overlay.classList.add('hidden');
+            }
+        };
+
+        window.deleteCommentConfirm = function(tweetId, commentTimestamp) {
+            window.showConfirm("このコメントを削除してもよろしいですか？", function() {
+                window.executeCommentDelete(tweetId, commentTimestamp);
+            });
+        };
+
+        window.executeCommentDelete = async function(tweetId, commentTimestamp) {
+            if (!currentUser) { window.showAlert("通信エラー: 削除できません。"); return; }
+            try {
+                const tweetRef = doc(db, 'artifacts', appId, 'public', 'data', 'tweets', tweetId);
+                const tweetIndex = window.tweetsListGlobal.findIndex(t => t.id === tweetId);
+                
+                if (tweetIndex > -1) {
+                    const comments = window.tweetsListGlobal[tweetIndex].comments;
+                    const updatedComments = comments.filter(c => c.timestamp !== commentTimestamp);
+                    
+                    await updateDoc(tweetRef, { comments: updatedComments });
+                    window.showRealtimeNotification("コメントを削除しました🗑️");
+                }
+            } catch (error) {
+                console.error(error);
+                window.showAlert("コメントの削除に失敗しました。");
+            }
+        };
+
+    </script>
+
+    <!-- 🌟 UI Control Script 🌟 -->
+    <script>
+        window.showAlert = function(msg) {
+            document.getElementById('custom-alert-message').textContent = msg;
+            document.getElementById('custom-alert-modal').classList.remove('hidden');
+        };
+
+        let customConfirmCallback = null;
+        window.showConfirm = function(msg, callback) {
+            document.getElementById('custom-confirm-message').textContent = msg;
+            customConfirmCallback = callback;
+            document.getElementById('custom-confirm-modal').classList.remove('hidden');
+            document.getElementById('custom-confirm-ok-btn').onclick = function() {
+                document.getElementById('custom-confirm-modal').classList.add('hidden');
+                if (customConfirmCallback) customConfirmCallback();
+            };
+        };
+        window.customConfirmCancel = function() {
+            document.getElementById('custom-confirm-modal').classList.add('hidden');
+            customConfirmCallback = null;
+        };
+
+        let currentActiveDay = 1;
+        let touchStartX = 0; let touchEndX = 0;
+        let isEdgeSwipe = false;
+
+        window.handleTouchStart = function(event) { 
+            touchStartX = event.changedTouches[0].screenX; 
+            isEdgeSwipe = touchStartX < 30 || touchStartX > window.innerWidth - 30;
+        }
+        window.handleTouchMove = function(event) { touchEndX = event.changedTouches[0].screenX; }
+        window.handleTouchEnd = function(event) {
+            if (isEdgeSwipe) return; 
+            const threshold = 60;
+            if (touchStartX - touchEndX > threshold) { if (currentActiveDay < 3) window.slideToDay(currentActiveDay + 1); } 
+            else if (touchEndX - touchStartX > threshold) { if (currentActiveDay > 1) window.slideToDay(currentActiveDay - 1); }
+        }
+
+        window.slideToDay = function(dayNumber) {
+            currentActiveDay = dayNumber;
+            const carousel = document.getElementById('shiori-carousel');
+            if (carousel) { carousel.style.transform = `translateX(${-(dayNumber - 1) * 100}%)`; }
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                btn.classList.remove('bg-teal-500', 'text-white', 'shadow-sm'); btn.classList.add('bg-white', 'text-slate-500');
+            });
+            const targetBtn = document.getElementById('btn-day' + dayNumber);
+            if (targetBtn) {
+                targetBtn.classList.add('bg-teal-500', 'text-white', 'shadow-sm'); targetBtn.classList.remove('bg-white', 'text-slate-500');
+            }
+        }
+
+        window.switchTab = function(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            const daySelectorBar = document.getElementById('day-selector-bar');
+            
+            if (tabId === 'shiori') {
+                daySelectorBar.classList.remove('hidden'); daySelectorBar.classList.add('flex'); window.slideToDay(currentActiveDay); 
+            } else {
+                daySelectorBar.classList.remove('flex'); daySelectorBar.classList.add('hidden');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('text-sky-500'); btn.classList.add('text-slate-400'); });
+            document.getElementById('nav-' + tabId).classList.add('text-sky-500'); document.getElementById('nav-' + tabId).classList.remove('text-slate-400');
+
+            if (tabId === 'sns') {
+                const snsBadge = document.getElementById('sns-badge');
+                if (snsBadge) snsBadge.classList.add('hidden');
+                safeSetItem('shiori_sns_last_view_time', Date.now().toString());
+            }
+        }
+
+        window.toggleAccordion = function(id) {
+            const content = document.getElementById(id);
+            if (content) content.classList.toggle('open');
+        }
+
+        window.clearPreviewUrls = function() {
+            window.previewObjectUrls.forEach(url => {
+                try { window.URL.revokeObjectURL(url); } catch(e) {}
+            });
+            window.previewObjectUrls = [];
+        };
+
+        window.openTweetModal = function() {
+            const savedProfileStr = safeGetItem('shiori_user_profile_2026');
+            const savedProfile = savedProfileStr ? JSON.parse(savedProfileStr) : {};
+            if (!savedProfile.name) { window.openProfileEdit(); return; }
+            document.getElementById('tweet-author-display').textContent = `${savedProfile.name}`;
+            document.body.style.overflow = 'hidden'; 
+            document.getElementById('tweet-modal').classList.remove('hidden');
+        }
+
+        window.closeTweetModal = function() { 
+            document.body.style.overflow = '';
+            document.getElementById('tweet-modal').classList.add('hidden');
+            window.clearPreviewUrls(); 
+        }
+
+        let currentViewerIndex = 0; let viewerMediaSrcs = []; let viewerMediaTypes = [];
+
+        window.openMediaViewer = function(startIndex, mediaArray, typeArray, author) {
+            const viewer = document.getElementById('media-viewer');
+            document.getElementById('viewer-info').textContent = `投稿者: ${author || 'ゲスト'}`;
+            viewerMediaSrcs = mediaArray; viewerMediaTypes = typeArray; currentViewerIndex = startIndex;
+            document.body.style.overflow = 'hidden';
+            window.renderMediaInViewer(); viewer.classList.remove('hidden');
+        }
+
+        window.renderMediaInViewer = function() {
+            const img = document.getElementById('viewer-img'); 
+            const downloadLink = document.getElementById('viewer-download'); const indexDisplay = document.getElementById('viewer-index-display');
+            const currentSrc = viewerMediaSrcs[currentViewerIndex]; 
+
+            downloadLink.href = currentSrc; indexDisplay.textContent = `${currentViewerIndex + 1} / ${viewerMediaSrcs.length}`;
+            document.getElementById('viewer-prev').style.display = viewerMediaSrcs.length > 1 ? 'flex' : 'none';
+            document.getElementById('viewer-next').style.display = viewerMediaSrcs.length > 1 ? 'flex' : 'none';
+
+            img.classList.remove('hidden'); img.src = currentSrc; downloadLink.classList.remove('hidden');
+        }
+
+        window.navigateViewer = function(direction) {
+            currentViewerIndex += direction;
+            if (currentViewerIndex < 0) currentViewerIndex = viewerMediaSrcs.length - 1;
+            else if (currentViewerIndex >= viewerMediaSrcs.length) currentViewerIndex = 0;
+            window.renderMediaInViewer();
+        }
+
+        window.closeMediaViewer = function() {
+            const viewer = document.getElementById('media-viewer');
+            if (viewer) viewer.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        window.openMediaSelector = function(spotId, event) {
+            event.stopPropagation(); window.currentTargetSpotId = spotId;
+            document.getElementById('media-spot-file-input').click();
+        };
+
+        window.updateHeaderProfileDisplay = function(profile) {
+            const headerDisplay = document.getElementById('header-user-display');
+            const changeCoverBtn = document.getElementById('change-cover-btn');
+            const allSpotButtons = document.querySelectorAll('[id^="photo-change-btn-"]');
+
+            if (profile && profile.name) {
+                headerDisplay.innerHTML = `<i class="fa-solid fa-user-check mr-1.5"></i>${profile.name}`;
+                if (profile.name === 'しゅんた') {
+                    changeCoverBtn.classList.remove('hidden'); allSpotButtons.forEach(btn => btn.classList.remove('hidden'));
+                } else {
+                    changeCoverBtn.classList.add('hidden'); allSpotButtons.forEach(btn => btn.classList.add('hidden'));
+                }
+            } else {
+                headerDisplay.innerHTML = `<i class="fa-solid fa-user-plus mr-1.5"></i>設定中`;
+                changeCoverBtn.classList.add('hidden'); allSpotButtons.forEach(btn => btn.classList.add('hidden'));
+            }
+        };
+
+        window.saveUserProfile = function() {
+            const nameInput = document.getElementById('profile-name-input');
+            const name = nameInput.value.trim();
+            if (!name) { window.showAlert("お名前を個人名で入力してください！"); return; }
+            const profile = { name: name };
+            const isFirstSetup = !safeGetItem('shiori_user_profile_2026'); // 初回設定かどうかの判定
+            
+            safeSetItem('shiori_user_profile_2026', JSON.stringify(profile));
+            window.updateHeaderProfileDisplay(profile); 
+            document.getElementById('profile-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            window.showRealtimeNotification(`お名前を「${name}」に更新しました！`);
+            
+            // 初回設定完了後に、少し間を空けてホームガイドを表示する
+            if (isFirstSetup && !safeGetItem('shiori_home_guide_shown_2026') && !(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone)) {
+                setTimeout(() => {
+                    window.openHomeGuideModal();
+                    safeSetItem('shiori_home_guide_shown_2026', 'true');
+                }, 1000);
+            }
+        };
+
+        window.openProfileEdit = function() {
+            const savedProfileStr = safeGetItem('shiori_user_profile_2026');
+            const savedProfile = savedProfileStr ? JSON.parse(savedProfileStr) : {};
+            document.getElementById('profile-modal-title').textContent = "プロフィールの編集";
+            document.getElementById('profile-submit-btn-text').textContent = "この設定で保存する";
+            if (savedProfile.name) { document.getElementById('profile-name-input').value = savedProfile.name; document.getElementById('profile-cancel-btn').classList.remove('hidden'); } 
+            else { document.getElementById('profile-cancel-btn').classList.add('hidden'); }
+            document.body.style.overflow = 'hidden';
+            document.getElementById('profile-modal').classList.remove('hidden');
+        };
+
+        window.closeProfileEdit = function() { 
+            document.getElementById('profile-modal').classList.add('hidden'); 
+            document.body.style.overflow = '';
+        };
+        window.openHomeGuideModal = function() { 
+            document.body.style.overflow = 'hidden';
+            document.getElementById('home-guide-modal').classList.remove('hidden'); 
+        };
+        window.closeHomeGuideModal = function() { 
+            document.body.style.overflow = '';
+            document.getElementById('home-guide-modal').classList.add('hidden'); 
+        };
+
+        window.renderTweets = function(tweets) {
+            const container = document.getElementById('sns-feed');
+            if (!container) return;
+            if (tweets.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 bg-white border border-slate-100 rounded-2xl p-6"><i class="fa-solid fa-images text-slate-300 text-4xl mb-2"></i><p class="text-sm text-slate-500 font-bold">まだ投稿はありません</p></div>`; return;
+            }
+
+            const savedProfileStr = safeGetItem('shiori_user_profile_2026');
+            const savedProfile = savedProfileStr ? JSON.parse(savedProfileStr) : {};
+            const myName = savedProfile.name || '';
+            const myUid = (window.auth && window.auth.currentUser) ? window.auth.currentUser.uid : '';
+
+            container.innerHTML = tweets.map(tweet => {
+                const dateObj = tweet.clientTimestamp ? new Date(tweet.clientTimestamp) : new Date();
+                const formattedDate = `${dateObj.getMonth() + 1}/${dateObj.getDate()} ${dateObj.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })}`;
+                
+                let mediaTag = ''; const mDataArray = tweet.mediaDataArray || []; const mTypeArray = tweet.mediaTypeArray || [];
+
+                if (mDataArray.length > 0) {
+                    if (mDataArray.length === 1) {
+                        const mediaSrc = mDataArray[0]; const mType = mTypeArray[0] || 'image';
+                        const safeArrayString = JSON.stringify(mDataArray).replace(/"/g, '&quot;'); const safeTypeString = JSON.stringify(mTypeArray).replace(/"/g, '&quot;');
+                        mediaTag = `<div class="mt-2.5 rounded-xl overflow-hidden max-h-80 w-full cursor-pointer relative bg-slate-50" onclick="window.openMediaViewer(0, ${safeArrayString}, ${safeTypeString}, '${window.escapeHTML(tweet.authorName)}')"><img src="${window.escapeHTML(mediaSrc)}" class="w-full h-auto max-h-80 object-cover rounded-xl" alt="添付写真"></div>`;
+                    } else {
+                        const gridCols = mDataArray.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
+                        mediaTag = `<div class="grid ${gridCols} gap-1.5 mt-2.5 rounded-xl overflow-hidden bg-slate-50 w-full">`;
+                        mDataArray.forEach((mediaSrc, idx) => {
+                            const safeArrayString = JSON.stringify(mDataArray).replace(/"/g, '&quot;'); const safeTypeString = JSON.stringify(mTypeArray).replace(/"/g, '&quot;');
+                            mediaTag += `<div class="relative aspect-square bg-slate-200 cursor-pointer overflow-hidden hover:opacity-90 transition w-full" onclick="window.openMediaViewer(${idx}, ${safeArrayString}, ${safeTypeString}, '${window.escapeHTML(tweet.authorName)}')"><img src="${window.escapeHTML(mediaSrc)}" class="w-full h-full object-cover" alt="添付写真"></div>`;
+                        });
+                        mediaTag += `</div>`;
+                    }
+                }
+
+                const colors = ['bg-sky-500', 'bg-rose-500', 'bg-emerald-500', 'bg-indigo-500', 'bg-amber-500', 'bg-teal-500', 'bg-purple-500'];
+                const colorIndex = Math.abs((tweet.authorName || '').charCodeAt(0) || 0) % colors.length;
+                const avatarColor = colors[colorIndex];
+                const isGeminiPost = (tweet.authorName === "しおり管理人" || tweet.authorUid === "gemini-ai-guide");
+                const isMyPost = (tweet.authorUid === myUid);
+                const deleteButtonHtml = (isMyPost && !isGeminiPost) ? `<button onclick="window.deleteTweetConfirm('${tweet.id}')" class="text-slate-300 hover:text-rose-500 p-1 rounded-full transition ml-2 shrink-0"><i class="fa-regular fa-trash-can text-base"></i></button>` : '';
+
+                let commentsHtml = '';
+                if (tweet.comments && tweet.comments.length > 0) {
+                    commentsHtml = tweet.comments.map(c => {
+                        const cColorIndex = Math.abs((c.authorName || '').charCodeAt(0) || 0) % colors.length; const cAvatarColor = colors[cColorIndex];
+                        const isMyComment = (c.authorName === myName); const isGeminiComment = (c.authorName === "しおり管理人");
+                        const commentDeleteBtn = (isMyComment && !isGeminiComment) ? `<button onclick="window.deleteCommentConfirm('${tweet.id}', ${c.timestamp})" class="text-slate-300 hover:text-rose-500 p-0.5 transition shrink-0 ml-1"><i class="fa-regular fa-trash-can text-[11px]"></i></button>` : '';
+                        const commentLikes = c.likes || 0;
+                        return `<div class="flex items-start gap-2 text-sm bg-slate-50 p-2 rounded-xl border border-slate-100"><div class="${cAvatarColor} text-white font-black text-[10px] w-5 h-5 rounded-full flex justify-center items-center shrink-0">${c.authorName ? window.escapeHTML(c.authorName.substring(0, 1)) : '友'}</div><div class="flex-grow min-w-0"><div class="flex justify-between items-center"><span class="font-bold text-slate-800 text-[11px]">${window.escapeHTML(c.authorName)}</span><div class="flex items-center gap-2"><button onclick="window.likeComment('${tweet.id}', ${c.timestamp}, ${commentLikes})" class="text-slate-400 hover:text-rose-500 flex items-center gap-1 transition text-[11px] font-bold"><i class="fa-regular fa-heart text-rose-400"></i> ${commentLikes}</button>${commentDeleteBtn}</div></div><p class="text-slate-600 break-words mt-0.5">${window.escapeHTML(c.text)}</p></div></div>`;
+                    }).join('');
+                } else { commentsHtml = `<p class="text-[11px] text-slate-400 italic text-center py-1">まだコメントはありません</p>`; }
+
+                return `<div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3.5 w-full"><div class="flex justify-between items-center"><div class="flex items-center gap-2"><div class="${avatarColor} text-white font-black text-sm w-7 h-7 rounded-full flex justify-center items-center shadow-sm">${tweet.authorName ? window.escapeHTML(tweet.authorName.substring(0, 1)) : '友'}</div><div class="flex flex-col"><span class="font-bold text-slate-800 text-sm">${window.escapeHTML(tweet.authorName) || 'ゲスト'}</span></div></div><div class="flex items-center gap-1.5"><span class="text-[11px] text-slate-400">${formattedDate}</span>${deleteButtonHtml}</div></div>${tweet.text ? `<p class="text-sm text-slate-700 leading-relaxed font-medium break-words">${window.escapeHTML(tweet.text)}</p>` : ''}${mediaTag}<div class="flex items-center gap-4 pt-1.5 border-t border-slate-50"><button onclick="window.likeTweet('${tweet.id}')" class="text-slate-400 hover:text-rose-500 flex items-center gap-1.5 transition text-[11px] font-bold"><i class="fa-regular fa-heart text-rose-400"></i> いいね！ (${tweet.likes || 0})</button><span class="text-slate-300 text-[11px]">|</span><span class="text-slate-400 text-[11px] font-bold flex items-center gap-1"><i class="fa-regular fa-comment text-sky-400"></i> コメント (${tweet.comments ? tweet.comments.length : 0})</span></div><div class="bg-slate-50/50 p-2.5 rounded-xl border border-slate-100 space-y-2"><div class="space-y-1.5 max-h-40 overflow-y-auto">${commentsHtml}</div><div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100"><input type="text" id="comment-input-${tweet.id}" placeholder="コメントを入力..." class="flex-grow p-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-400 bg-white"><button onclick="window.submitComment('${tweet.id}')" class="bg-sky-500 hover:bg-sky-600 text-white rounded-xl px-3 py-2 text-sm font-bold transition flex items-center justify-center shrink-0">送信</button></div></div></div>`;
+            }).join('');
+        };
+
+        window.compressAndPreviewMultipleMedia = function(event) {
+            const files = event.target.files; const container = document.getElementById('media-previews-container');
+            container.innerHTML = ''; 
+            window.clearPreviewUrls(); 
+
+            if (files.length > 0) {
+                let previewsHtml = `<p class="text-[11px] text-sky-600 font-bold w-full mb-1.5">${files.length}枚の写真をえらびました</p><div class="flex flex-wrap gap-2">`;
+                const maxPreviews = Math.min(files.length, 6); 
+                
+                for (let i = 0; i < maxPreviews; i++) {
+                    const file = files[i];
+                    if (file.type.startsWith('image/')) {
+                        const objectUrl = window.URL.createObjectURL(file);
+                        window.previewObjectUrls.push(objectUrl); 
+                        previewsHtml += `<img src="${objectUrl}" class="w-14 h-14 object-cover rounded-lg border border-slate-200 shadow-sm">`;
+                    }
+                }
+                if (files.length > 6) { previewsHtml += `<div class="w-14 h-14 bg-slate-100 rounded-lg flex items-center justify-center text-xs font-bold text-slate-500 border border-slate-200 shadow-sm">+${files.length - 6}</div>`; }
+                previewsHtml += `</div>`;
+                container.innerHTML = previewsHtml;
+            }
+        };
+
+        window.updateOfflineQueueUI = function() {
+            const queueBar = document.getElementById('offline-queue-bar');
+            if(!queueBar) return;
+            const queueCountSpan = document.getElementById('queue-count');
+            const queueJSON = safeGetItem('shiori_offline_queue');
+            if (queueJSON) {
+                const queue = JSON.parse(queueJSON);
+                if (queue.length > 0) {
+                    queueCountSpan.textContent = queue.length;
+                    queueBar.classList.remove('hidden');
+                    return;
+                }
+            }
+            queueBar.classList.add('hidden');
+        };
+
+        function updateActiveScheduleHighlight() {
+            const now = new Date(); let currentDayNum = 1; let timeStr = "11:30"; 
+            const tripStart = new Date('2026-06-26T00:00:00'); const tripEnd = new Date('2026-06-28T23:59:59');
+
+            if (now < tripStart || now > tripEnd) {
+                document.getElementById('offline-trip-banner').classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('offline-trip-banner').classList.add('hidden');
+
+            const diffTime = Math.abs(now - tripStart); currentDayNum = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1; timeStr = now.toTimeString().substring(0, 5); 
+
+            window.slideToDay(currentDayNum);
+            document.querySelectorAll('.timeline-card').forEach(card => {
+                const day = parseInt(card.getAttribute('data-day')); const start = card.getAttribute('data-start'); const end = card.getAttribute('data-end');
+                const body = card.querySelector('.card-body') || card.querySelector('[onclick]') || card.querySelector('div:last-child');
+                if (!body) return;
+                body.classList.remove('border-teal-400', 'bg-teal-50/50', 'ring-2', 'ring-teal-200');
+                const existingBadge = body.querySelector('.now-badge'); if (existingBadge) existingBadge.remove();
+
+                if (day === currentActiveDay && timeStr >= start && timeStr <= end) {
+                    body.classList.add('border-teal-400', 'bg-teal-50/50', 'ring-2', 'ring-teal-200');
+                    const header = body.querySelector('h3') || body.querySelector('.font-bold');
+                    if (header) {
+                        const badge = document.createElement('span'); badge.className = "now-badge inline-block ml-2 bg-teal-500 text-white font-extrabold text-[9px] px-1.5 py-0.5 rounded-full animate-pulse shrink-0"; badge.innerHTML = `<i class="fa-solid fa-location-dot"></i> NOW`; header.parentNode.appendChild(badge);
+                    }
+                    if (!window.isFirstScrollDone) { window.isFirstScrollDone = true; setTimeout(() => { body.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 500); }
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedProfileStr = safeGetItem('shiori_user_profile_2026');
+            let isFirstTime = false;
+            
+            if (savedProfileStr) { 
+                window.updateHeaderProfileDisplay(JSON.parse(savedProfileStr)); 
+                document.getElementById('profile-modal').classList.add('hidden'); 
+            } else { 
+                isFirstTime = true; // 初回アクセスフラグをオン
+                setTimeout(() => { window.openProfileEdit(); document.getElementById('profile-cancel-btn').classList.add('hidden'); }, 600); 
+            }
+            
+            if (window.checkPrivateMode()) { setTimeout(() => { window.showRealtimeNotification("【案内】プライベートモードで開かれています。通常モードのSafari等で開き直すと、お名前が消えずに保存されて次回から便利です！📱"); window.playNotificationSound(); }, 4000); }
+            
+            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+                const guideBtn = document.getElementById('home-guide-btn'); if (guideBtn) guideBtn.classList.add('hidden'); safeSetItem('shiori_home_guide_shown_2026', 'true');
+            } else {
+                // 初回アクセス時（名前未設定時）は、ホームガイドを自動表示しないように制限
+                if (!safeGetItem('shiori_home_guide_shown_2026') && !isFirstTime) { 
+                    setTimeout(() => { window.openHomeGuideModal(); safeSetItem('shiori_home_guide_shown_2026', 'true'); }, 3000); 
+                }
+            }
+            
+            // 🌟 文字サイズの初期化設定
+            const body = document.body;
+            const btnLabel = document.getElementById('text-size-label');
+            const btnIcon = document.querySelector('#toggle-text-size-btn i');
+
+            if (safeGetItem('shiori_text_size') === 'large') {
+                body.classList.add('large-text');
+                if(btnLabel) btnLabel.textContent = "文字サイズを戻す";
+                if(btnIcon) btnIcon.className = "fa-solid fa-font text-rose-400";
+            } else {
+                body.classList.remove('large-text');
+                if(btnLabel) btnLabel.textContent = "文字のサイズを変更";
+                if(btnIcon) btnIcon.className = "fa-solid fa-font text-sky-500";
+            }
+
+            updateActiveScheduleHighlight(); setInterval(updateActiveScheduleHighlight, 60000);
+        });
+    </script>
+</body>
+</html>
